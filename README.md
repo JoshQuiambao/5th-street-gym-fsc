@@ -1,4 +1,4 @@
-# 5th-street-gym-site-redesign
+# 5th-street-gym-fsc
 
 Redesigned one-page site for 5th Street Gym FSC, Miami Beach.
 

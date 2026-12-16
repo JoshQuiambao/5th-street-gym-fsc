@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'index.html')
 OUT = os.path.join(ROOT, 'ghl')
 # Where HighLevel loads photos, videos and the logo from: the GitHub Pages copy of this repo.
-ASSET_BASE = 'https://joshquiambao.github.io/5th-street-gym-site-redesign/'
+ASSET_BASE = 'https://joshquiambao.github.io/5th-street-gym-fsc/'
 
 
 def split_rules(css):
