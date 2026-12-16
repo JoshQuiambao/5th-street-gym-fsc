@@ -18,6 +18,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'index.html')
 OUT = os.path.join(ROOT, 'ghl')
+# Where HighLevel loads photos, videos and the logo from: the GitHub Pages copy of this repo.
+ASSET_BASE = 'https://joshquiambao.github.io/5th-street-gym-site-redesign/'
 
 
 def split_rules(css):
@@ -121,6 +123,9 @@ def main():
     top, bottom = body.split('</main>', 1)
     top = re.sub(r'\s*<!-- GHL:FORM-START.*?<!-- GHL:FORM-END -->', '', top, flags=re.S)
     top = top.replace('class="pad join"', 'class="pad join ghl"', 1)
+    top = top.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"', 1)
+    assert "assetBase: ''" in bottom, 'CONFIG.assetBase not found in index.html'
+    bottom = bottom.replace("assetBase: ''", "assetBase: '" + ASSET_BASE + "'", 1)
 
     extra = (
         '/* full-width inside HighLevel containers */\n'

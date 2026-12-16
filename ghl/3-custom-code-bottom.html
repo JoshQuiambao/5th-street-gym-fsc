@@ -34,8 +34,10 @@ var CONFIG = {
   phone: '+17866556187',          // used for every Call link
   phoneDisplay: '(786) 655-6187',
   offerEnds: '',                  // optional, e.g. '2027-01-31'. When set, shows "ends in X days" on the ticket.
-  heroVideo: 'media/hero.mp4',    // full-screen hero background video (muted, looping)
-  heroPoster: '01.jpg'            // still image shown while the video loads / if it's missing
+  heroVideo: 'media/hero.mp4',              // hero background video for wide screens (muted, looping)
+  heroVideoMobile: 'media/hero-mobile.mp4', // upright version for phones; leave '' to use heroVideo everywhere
+  heroPoster: 'media/hero-poster.jpg',      // still image shown while the video loads / if it's missing
+  assetBase: 'https://joshquiambao.github.io/5th-street-gym-site-redesign/'                   // prefix for files that aren't full links; the HighLevel build sets this to the GitHub Pages address
 };
 
 /* ==========================================================
@@ -109,6 +111,8 @@ var DISC=[['all','All'],['boxing','Boxing'],['muay','Muay Thai'],['bjj','BJJ'],[
 function $(id){return document.getElementById(id)}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
 function fname(src){return src||'(no file set)'}
+/* full address for a file: links (http..., /...) stay as they are, file names get CONFIG.assetBase in front */
+function asset(src){return !src||/^(https?:)?\/\//.test(src)||src.charAt(0)==='/'||!CONFIG.assetBase?src:CONFIG.assetBase+src}
 function slot(kind,label,src){
   var d=document.createElement('div');d.className='slot';
   d.innerHTML='<div class="slot-in"><div class="ic">'+(kind==='video'?'\u25b6':'\u25fc')+'</div><div class="k">'+esc(label)+'</div><code>'+esc(fname(src))+'</code></div>';
@@ -121,12 +125,11 @@ function mediaEl(item,label,opts){
   if(!item.src){setTimeout(swap);return wrap}
   if(item.type==='video'){
     var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
-    if(item.poster)v.poster=item.poster;
-    v.addEventListener('error',swap);v.src=item.src;
+    if(item.poster)v.poster=asset(item.poster);v.addEventListener('error',swap);v.src=asset(item.src);
     if(opts.autoplay!==false)vidObs(v);
     wrap.appendChild(v);
   }else{
-    var im=new Image();im.loading='lazy';im.alt=item.alt||label;im.onerror=swap;im.src=item.src;wrap.appendChild(im);
+    var im=new Image();im.loading='lazy';im.alt=item.alt||label;im.onerror=swap;im.src=asset(item.src);wrap.appendChild(im);
   }
   return wrap}
 /* play videos only while on screen */
@@ -147,11 +150,13 @@ var hdr=$('hdr');function onScroll(){hdr.classList.toggle('solid',scrollY>40)}ad
 
 /* hero video */
 (function(){var hm=$('heroMedia');
- var showPoster=function(){hm.innerHTML='';if(CONFIG.heroPoster){var im=new Image();im.src=CONFIG.heroPoster;im.alt='';hm.appendChild(im)}
+ var showPoster=function(){hm.innerHTML='';if(CONFIG.heroPoster){var im=new Image();im.src=asset(CONFIG.heroPoster);im.alt='';hm.appendChild(im)}
    var s=slot('video','Hero video',CONFIG.heroVideo);s.style.background='transparent';s.style.border='none';hm.appendChild(s)};
- if(!CONFIG.heroVideo){showPoster();return}
+ /* upright screens (phones) get the upright video, wide screens the widescreen one */
+ var src=(CONFIG.heroVideoMobile&&window.matchMedia&&matchMedia('(max-aspect-ratio: 1/1)').matches)?CONFIG.heroVideoMobile:CONFIG.heroVideo;
+ if(!src){showPoster();return}
  var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=!reduce;v.playsInline=true;v.setAttribute('playsinline','');
- if(CONFIG.heroPoster)v.poster=CONFIG.heroPoster;v.addEventListener('error',showPoster);v.src=CONFIG.heroVideo;hm.appendChild(v)})();
+ if(CONFIG.heroPoster)v.poster=asset(CONFIG.heroPoster);v.addEventListener('error',showPoster);v.src=asset(src);hm.appendChild(v)})();
 
 /* offer countdown (optional) */
 (function(){if(!CONFIG.offerEnds)return;var end=new Date(CONFIG.offerEnds+'T23:59:59-05:00'),days=Math.ceil((end-new Date())/864e5);
@@ -251,8 +256,8 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
 /* lightbox (photos + videos with sound) */
 var lb=$('lb'),stage=$('lbStage');
 function openLB(item,label){stage.innerHTML='';
- if(item.type==='video'&&item.src){var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.addEventListener('error',function(){stage.innerHTML='';stage.appendChild(slot('video',label,item.src))});v.src=item.src;stage.appendChild(v)}
- else if(item.src){var im=new Image();im.alt=item.alt||label;im.onerror=function(){stage.innerHTML='';stage.appendChild(slot('photo',label,item.src))};im.src=item.src;stage.appendChild(im)}
+ if(item.type==='video'&&item.src){var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.addEventListener('error',function(){stage.innerHTML='';stage.appendChild(slot('video',label,item.src))});v.src=asset(item.src);stage.appendChild(v)}
+ else if(item.src){var im=new Image();im.alt=item.alt||label;im.onerror=function(){stage.innerHTML='';stage.appendChild(slot('photo',label,item.src))};im.src=asset(item.src);stage.appendChild(im)}
  else stage.appendChild(slot(item.type,label,item.src));
  lb.classList.add('on');lb.querySelector('.x').focus()}
 function closeLB(){lb.classList.remove('on');stage.innerHTML=''}
