@@ -27,13 +27,14 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg header{position:fixed;top:34px;left:0;right:0;z-index:110;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .fsg header.solid{background:rgba(18,17,16,.92);backdrop-filter:blur(10px);border-color:var(--dline)}
 .fsg .hbar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
-.fsg .brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff}
+.fsg .brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;position:relative}
 .fsg .brand-logo{height:58px;width:auto;margin:4px 0}
 .fsg .brand-word{display:none;font-family:var(--display);font-weight:900;font-size:30px;line-height:.8;letter-spacing:.01em;text-transform:uppercase}
 .fsg .brand-word small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--red);margin-top:4px}
 .fsg .brand.nologo .brand-logo{display:none}
 .fsg .brand.nologo .brand-word{display:block}
-.fsg .gloves{width:52px;height:56px;overflow:visible;margin-top:-6px}
+.fsg .gloves{position:absolute;left:5px;top:35px;width:46px;height:46px;overflow:visible;pointer-events:none}
+.fsg .brand.nologo .gloves{position:static;width:52px;height:56px;margin-top:-6px}
 .fsg .gloves .swing{transform-origin:50px 3px;animation:swing 2.2s cubic-bezier(.45,0,.55,1) infinite alternate}
 .fsg .gloves .gl{transform-box:view-box}
 .fsg .gloves .g1{transform-origin:36px 22px;animation:sway 1.1s ease-in-out infinite alternate}
@@ -286,6 +287,7 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .hphone,.fsg .hcta .btn{display:none}
 .fsg .hbar{height:62px}
 .fsg .brand-logo{height:46px}
+.fsg .gloves{left:3px;top:31px;width:36px;height:36px}
 .fsg .hero{padding:120px 0 0}
 .fsg .hero-foot{grid-template-columns:1fr 1fr}
 .fsg .hero-foot div:nth-child(2){border-right:none}
