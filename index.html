@@ -653,15 +653,16 @@ var CONFIG = {
    type: 'video' or 'photo'. poster = optional still for videos.
    Anything missing shows as a labeled placeholder.
    ========================================================== */
+/* hide:true keeps a spot off the page until its video is added (delete hide:true to show it) */
 var REELS = [
   {type:'video', src:'media/sparring-01.mp4', poster:'media/sparring-01.jpg', tag:'Sparring', title:'Throwing down', sub:'Sparring · Boxing & Muay Thai'},
   {type:'video', src:'media/coaching-01.mp4', poster:'media/coaching-01.jpg', tag:'Coaching', title:'Your leaders', sub:'Coaches · Boxing, Muay Thai & BJJ'},
   {type:'video', src:'media/members-01.mp4', poster:'media/members-01.jpg', tag:'Members', title:'In action', sub:'Members · Every class, every level'},
   {type:'video', src:'media/kids-02.mp4', poster:'media/kids-02.jpg', tag:'Kids', title:'Building the young', sub:'Kids · Striking & Jiu-Jitsu'},
-  {type:'video', src:'media/facility-01.mp4', tag:'Facility',  title:'Walk the gym',             sub:'Ring, bags, mats'},
-  {type:'video', src:'media/bjj-01.mp4',      tag:'Coaching',  title:'Prof. Ronaldo breakdown',  sub:'BJJ · Technique'},
-  {type:'video', src:'media/kids-01.mp4',     tag:'Kids',      title:"Lil' Ninjas in action",    sub:'Kids program'},
-  {type:'video', src:'media/members-02.mp4',  tag:'Members',   title:'6:30 AM crew',             sub:'Morning BJJ'}
+  {hide:true, type:'video', src:'media/facility-01.mp4', tag:'Facility',  title:'Walk the gym',             sub:'Ring, bags, mats'},
+  {hide:true, type:'video', src:'media/bjj-01.mp4',      tag:'Coaching',  title:'Prof. Ronaldo breakdown',  sub:'BJJ · Technique'},
+  {hide:true, type:'video', src:'media/kids-01.mp4',     tag:'Kids',      title:"Lil' Ninjas in action",    sub:'Kids program'},
+  {hide:true, type:'video', src:'media/members-02.mp4',  tag:'Members',   title:'6:30 AM crew',             sub:'Morning BJJ'}
 ];
 var GALLERY = [
   {type:'photo', src:'01.jpg',                 tag:'Facility', alt:'Inside 5th Street Gym'},
@@ -828,7 +829,7 @@ render();tickClock();setInterval(tickClock,1000);setInterval(function(){var n=et
    ========================================================== */
 var reelTag='All';
 function drawReels(){var r=$('reels');r.innerHTML='';
- REELS.filter(function(x){return reelTag==='All'||x.tag===reelTag}).forEach(function(x){
+ REELS.filter(function(x){return !x.hide&&(reelTag==='All'||x.tag===reelTag)}).forEach(function(x){
   var c=document.createElement('article');c.className='reel';
   var f=document.createElement('div');f.className='frame';
   f.appendChild(mediaEl(x,x.tag+' video'));
@@ -836,7 +837,7 @@ function drawReels(){var r=$('reels');r.innerHTML='';
   c.appendChild(f);c.insertAdjacentHTML('beforeend','<h4>'+esc(x.title)+'</h4><p class="mono">'+esc(x.sub)+'</p>');
   c.onclick=function(){openLB(x,x.tag+' video')};
   r.appendChild(c)})}
-(function(){var tags=['All'];REELS.forEach(function(x){if(tags.indexOf(x.tag)<0)tags.push(x.tag)});var el=$('reelTabs');
+(function(){var tags=['All'];REELS.forEach(function(x){if(!x.hide&&tags.indexOf(x.tag)<0)tags.push(x.tag)});var el=$('reelTabs');
  tags.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='tab'+(t==='All'?' on':'');b.textContent=t;
   b.onclick=function(){reelTag=t;el.querySelectorAll('.tab').forEach(function(z){z.classList.toggle('on',z===b)});drawReels()};el.appendChild(b)})})();
 drawReels();
