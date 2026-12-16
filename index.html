@@ -203,14 +203,14 @@ h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
 /* ===== programs ===== */
 .progs{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink);border-left:1px solid var(--line)}
 .prog{border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;transition:background .25s,color .25s;background:var(--paper)}
-.prog .pm{aspect-ratio:4/3;position:relative}
+.prog .pm{aspect-ratio:4/5;position:relative}
 .prog .pm>*{position:absolute;inset:0}
 .prog-b{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
 .prog .num{font-family:var(--stencil);font-weight:900;font-size:20px;color:var(--red)}
 .prog h3{font-family:var(--display);font-weight:900;font-size:44px;line-height:.85;text-transform:uppercase;margin:10px 0 12px}
 .prog p{font-size:15px;color:var(--mute);flex:1}
 .prog .when{margin-top:18px;padding-top:14px;border-top:1.5px solid currentColor;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.prog .when a{text-decoration:none;color:var(--red)}
+.prog .when a{text-decoration:none;color:var(--red);white-space:nowrap}
 .prog:hover{background:var(--ink);color:#fff}
 .prog:hover p{color:#bdb5a6}
 .prog:hover .when a{color:var(--aqua)}
@@ -679,10 +679,10 @@ var GALLERY = [
   {type:'photo', src:'media/bags-01.jpg',      tag:'Facility', alt:'Heavy bags'}
 ];
 var PROGRAMS = [
-  {n:'01', name:'Boxing',     key:'boxing', media:{type:'video',src:'media/program-boxing.mp4'},   text:'Footwork, hands, bag and pad rounds. Learn a clean one-two and how to move.', when:'9:30 AM Mon–Sat · 6:30 PM Mon–Thu'},
-  {n:'02', name:'Muay Thai',  key:'muay',   media:{type:'video',src:'media/program-muaythai.mp4'}, text:'Kicks, knees and clinch from a balanced stance. Pad rounds for timing and conditioning.', when:'7:15 PM Mon–Thu'},
-  {n:'03', name:'Jiu-Jitsu',  key:'bjj',    media:{type:'video',src:'media/program-bjj.mp4'},      text:'Positions, escapes and controlled rounds. Gi and no-gi, technique first.', when:'AM + PM · Sat · Fri open mat'},
-  {n:'04', name:'Kids',       key:'kids',   media:{type:'video',src:'media/program-kids.mp4'},     text:"Lil' Ninjas, JR Ninjas and Teens BJJ. Confidence, discipline and fun.", when:'4:30 · 5:00 · 5:45 PM Mon–Thu'}
+  {n:'01', name:'Boxing',     key:'boxing', media:{type:'video',src:'media/program-boxing.mp4',poster:'media/program-boxing.jpg'},   text:'Footwork, hands, bag and pad rounds. Learn a clean one-two and how to move.', when:'9:30 AM Mon–Sat · 6:30 PM Mon–Thu'},
+  {n:'02', name:'Muay Thai',  key:'muay',   media:{type:'video',src:'media/program-muaythai.mp4',poster:'media/program-muaythai.jpg'}, text:'Kicks, knees and clinch from a balanced stance. Pad rounds for timing and conditioning.', when:'7:15 PM Mon–Thu'},
+  {n:'03', name:'Jiu-Jitsu',  key:'bjj',    media:{type:'video',src:'media/program-bjj.mp4',poster:'media/program-bjj.jpg'},      text:'Positions, escapes and controlled rounds. Gi and no-gi, technique first.', when:'AM + PM · Sat · Fri open mat'},
+  {n:'04', name:'Kids',       key:'kids',   media:{type:'video',src:'media/program-kids.mp4',poster:'media/program-kids.jpg'},     text:"Lil' Ninjas, JR Ninjas and Teens BJJ. Confidence, discipline and fun.", when:'4:30 · 5:00 · 5:45 PM Mon–Thu'}
 ];
 var COACHES = [
   {name:'Dino Spencer',        role:'Head coach · Boxing',  img:'media/coach-dino.jpg',    bio:'Trained Adriana Lima and has cornered world title fights.'},
