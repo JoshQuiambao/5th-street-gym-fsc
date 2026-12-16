@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Build the HighLevel (LeadConnector) paste-in version of index.html.
+
+Writes three files to ghl/:
+  1-header-tracking-code.html  -> page Settings > Tracking Code > Header
+  2-custom-code-top.html       -> Custom JS/HTML element in the top section
+  3-custom-code-bottom.html    -> Custom JS/HTML element in the bottom section
+
+Every CSS rule is scoped under .fsg so the page's styles can't change
+HighLevel's own elements (above all the native Form element placed
+between the two code blocks). Run again after every edit to index.html:
+
+    python3 tools/build_ghl.py
+"""
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'index.html')
+OUT = os.path.join(ROOT, 'ghl')
+
+
+def split_rules(css):
+    """Split CSS into top-level (prelude, body) pairs, honoring nested braces."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find('{', i)
+        if j < 0:
+            break
+        prelude = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == '{':
+                depth += 1
+            elif css[k] == '}':
+                depth -= 1
+            k += 1
+        out.append((prelude, css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+def split_selectors(sel):
+    parts, depth, cur = [], 0, ''
+    for ch in sel:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            parts.append(cur.strip())
+            cur = ''
+        else:
+            cur += ch
+    parts.append(cur.strip())
+    return [p for p in parts if p]
+
+
+def scope_selector(s):
+    if s.startswith(':root') or s == 'html':
+        return [s]
+    if s.startswith('html:not(.js)'):
+        return ['html:not(.js) .fsg' + s[len('html:not(.js)'):]]
+    if s == 'body':
+        return ['.fsg']
+    if s == 'body::after':
+        return ['.fsg-a::after']
+    if s == '*':
+        return ['.fsg', '.fsg *']
+    return ['.fsg ' + s]
+
+
+def scope_css(css):
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    out = []
+    for prelude, body in split_rules(css):
+        if prelude.startswith('@keyframes'):
+            out.append(prelude + '{' + body + '}')
+        elif prelude.startswith('@'):
+            out.append(prelude + '{' + scope_css(body) + '}')
+        else:
+            sels = [x for s in split_selectors(prelude) for x in scope_selector(s)]
+            out.append(','.join(sels) + '{' + body.strip() + '}')
+    return '\n'.join(out)
+
+
+def between(text, start, end):
+    a = text.index(start) + len(start)
+    return text[a:text.index(end, a)]
+
+
+def ascii_only(doc):
+    """Escape every non-ASCII character, so the files show correctly whatever
+    character encoding HighLevel serves them with."""
+    def esc(text, kind):
+        def rep(m):
+            cp = ord(m.group(0))
+            if kind == 'script':
+                return ''.join('\\u%04x' % u for u in
+                               ([cp] if cp < 0x10000 else
+                                [0xD800 + ((cp - 0x10000) >> 10), 0xDC00 + ((cp - 0x10000) & 0x3FF)]))
+            if kind == 'style':
+                return '\\%x ' % cp
+            return '&#x%x;' % cp
+        return re.sub(r'[^\x00-\x7f]', rep, text)
+    out, pos = [], 0
+    for m in re.finditer(r'(<(script|style)\b[^>]*>)(.*?)(</\2>)', doc, flags=re.S):
+        out.append(esc(doc[pos:m.start()], 'html'))
+        out.append(m.group(1) + esc(m.group(3), m.group(2)) + m.group(4))
+        pos = m.end()
+    out.append(esc(doc[pos:], 'html'))
+    return ''.join(out)
+
+
+def main():
+    html = open(SRC, encoding='utf-8').read()
+    css = between(html, '<style>', '</style>')
+    fonts = re.search(r'<link href="https://fonts\.googleapis\.com/css2[^>]+>', html).group(0)
+    body = between(html, '<body>', '</body>')
+
+    top, bottom = body.split('</main>', 1)
+    top = re.sub(r'\s*<!-- GHL:FORM-START.*?<!-- GHL:FORM-END -->', '', top, flags=re.S)
+    top = top.replace('class="pad join"', 'class="pad join ghl"', 1)
+
+    extra = (
+        '/* full-width inside HighLevel containers */\n'
+        '.fsg{width:100vw;position:relative;left:calc(50% - 50vw);text-align:left}\n'
+        'body{overflow-x:hidden}\n'
+    )
+    head = (
+        '<!-- 5th Street Gym redesign: paste into the page Settings > Tracking Code > Header. '
+        'Generated from index.html by tools/build_ghl.py; edit index.html, not this file. -->\n'
+        '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        + fonts + '\n<style>\n' + extra + scope_css(css) + '\n</style>\n'
+        "<script>document.documentElement.classList.add('js')</script>\n"
+    )
+    block_top = (
+        '<!-- 5th Street Gym redesign, TOP block: Custom JS/HTML element in the first section. -->\n'
+        '<div class="fsg fsg-a">' + top + '</main>\n</div>\n'
+    )
+    block_bottom = (
+        '<!-- 5th Street Gym redesign, BOTTOM block: Custom JS/HTML element in the section after the Form. -->\n'
+        '<div class="fsg">' + bottom + '</div>\n'
+    )
+
+    os.makedirs(OUT, exist_ok=True)
+    for name, data in [('1-header-tracking-code.html', head),
+                       ('2-custom-code-top.html', block_top),
+                       ('3-custom-code-bottom.html', block_bottom)]:
+        with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:
+            f.write(ascii_only(data))
+        print(f'{name}: {len(data.encode()) // 1024} KB')
+
+
+if __name__ == '__main__':
+    main()

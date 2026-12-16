@@ -1,0 +1,267 @@
+<!-- 5th Street Gym redesign, BOTTOM block: Custom JS/HTML element in the section after the Form. -->
+<div class="fsg">
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <div class="fbig">5th Street<br><span>Gym FSC</span></div>
+      <p style="margin-top:20px">615 5th Street, Miami Beach, FL 33139<br>Free parking on site.</p>
+    </div>
+    <div>
+      <h5 class="mono">Contact</h5>
+      <ul>
+        <li><a data-phone-link><span data-phone-text></span></a></li>
+        <li><a href="https://www.instagram.com/5thstreetfightsports/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#join">Claim your free month</a></li>
+      </ul>
+      <h5 class="mono" style="margin-top:26px">Train</h5>
+      <ul><li><a href="#schedule">Live schedule</a></li><li><a href="#programs">Programs</a></li><li><a href="#coaches">Coaches</a></li></ul>
+    </div>
+    <div class="map"><iframe title="Map to 5th Street Gym" loading="lazy" src="https://www.google.com/maps?q=615+5th+Street,+Miami+Beach,+FL+33139&output=embed"></iframe></div>
+  </div>
+  <div class="wrap fb"><span>&#xa9; 2026 5th Street Gym FSC</span><span><a href="https://5thstreetfightsports.com/privacy-policy-4378">Privacy</a> &#xb7; <a href="https://5thstreetfightsports.com/terms-and-services-page">Terms</a></span></div>
+</footer>
+
+<div class="mbar"><a href="#join">Free month</a><a class="alt" data-phone-link>Call</a></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Media viewer"><button class="x" aria-label="Close">&#xd7;</button><div class="stage" id="lbStage"></div></div>
+
+<script>
+/* ==========================================================
+   CONFIG \u2014 edit these
+   ========================================================== */
+var CONFIG = {
+  phone: '+17866556187',          // used for every Call link
+  phoneDisplay: '(786) 655-6187',
+  offerEnds: '',                  // optional, e.g. '2027-01-31'. When set, shows "ends in X days" on the ticket.
+  heroVideo: 'media/hero.mp4',    // full-screen hero background video (muted, looping)
+  heroPoster: '01.jpg'            // still image shown while the video loads / if it's missing
+};
+
+/* ==========================================================
+   MEDIA \u2014 drop files into /media with these names, or change src.
+   type: 'video' or 'photo'. poster = optional still for videos.
+   Anything missing shows as a labeled placeholder.
+   ========================================================== */
+var REELS = [
+  {type:'video', src:'media/sparring-01.mp4', tag:'Sparring',  title:'Friday hard rounds',      sub:'Boxing \u00b7 3 x 3 min'},
+  {type:'video', src:'media/coaching-01.mp4', tag:'Coaching',  title:'Dino on the mitts',        sub:'Pad work \u00b7 Boxing'},
+  {type:'video', src:'media/members-01.mp4',  tag:'Members',   title:'First class to first fight', sub:'Member story'},
+  {type:'video', src:'media/muaythai-01.mp4', tag:'Sparring',  title:'Thai clinch rounds',       sub:'Muay Thai \u00b7 7:15 PM'},
+  {type:'video', src:'media/facility-01.mp4', tag:'Facility',  title:'Walk the gym',             sub:'Ring, bags, mats'},
+  {type:'video', src:'media/bjj-01.mp4',      tag:'Coaching',  title:'Prof. Ronaldo breakdown',  sub:'BJJ \u00b7 Technique'},
+  {type:'video', src:'media/kids-01.mp4',     tag:'Kids',      title:"Lil' Ninjas in action",    sub:'Kids program'},
+  {type:'video', src:'media/members-02.mp4',  tag:'Members',   title:'6:30 AM crew',             sub:'Morning BJJ'}
+];
+var GALLERY = [
+  {type:'photo', src:'01.jpg',                 tag:'Facility', alt:'Inside 5th Street Gym'},
+  {type:'photo', src:'02.jpg',                 tag:'Boxing',   alt:'Boxing at 5th Street Gym'},
+  {type:'video', src:'media/gallery-spar.mp4', tag:'Sparring', alt:'Sparring clip'},
+  {type:'photo', src:'media/members-01.jpg',   tag:'Members',  alt:'5th Street members'},
+  {type:'photo', src:'media/ring-01.jpg',      tag:'Facility', alt:'The ring'},
+  {type:'photo', src:'media/bjj-01.jpg',       tag:'BJJ',      alt:'BJJ class'},
+  {type:'video', src:'media/gallery-pads.mp4', tag:'Boxing',   alt:'Pad work clip'},
+  {type:'photo', src:'media/muaythai-01.jpg',  tag:'Muay Thai',alt:'Muay Thai class'},
+  {type:'photo', src:'media/kids-01.jpg',      tag:'Kids',     alt:'Kids class'},
+  {type:'photo', src:'media/members-02.jpg',   tag:'Members',  alt:'Members after class'},
+  {type:'photo', src:'media/history-01.jpg',   tag:'History',  alt:'5th Street Gym history'},
+  {type:'photo', src:'media/bags-01.jpg',      tag:'Facility', alt:'Heavy bags'}
+];
+var PROGRAMS = [
+  {n:'01', name:'Boxing',     key:'boxing', media:{type:'video',src:'media/program-boxing.mp4'},   text:'Footwork, hands, bag and pad rounds. Learn a clean one-two and how to move.', when:'9:30 AM Mon\u2013Sat \u00b7 6:30 PM Mon\u2013Thu'},
+  {n:'02', name:'Muay Thai',  key:'muay',   media:{type:'video',src:'media/program-muaythai.mp4'}, text:'Kicks, knees and clinch from a balanced stance. Pad rounds for timing and conditioning.', when:'7:15 PM Mon\u2013Thu'},
+  {n:'03', name:'Jiu-Jitsu',  key:'bjj',    media:{type:'video',src:'media/program-bjj.mp4'},      text:'Positions, escapes and controlled rounds. Gi and no-gi, technique first.', when:'AM + PM \u00b7 Sat \u00b7 Fri open mat'},
+  {n:'04', name:'Kids',       key:'kids',   media:{type:'video',src:'media/program-kids.mp4'},     text:"Lil' Ninjas, JR Ninjas and Teens BJJ. Confidence, discipline and fun.", when:'4:30 \u00b7 5:00 \u00b7 5:45 PM Mon\u2013Thu'}
+];
+var COACHES = [
+  {name:'Dino Spencer',        role:'Head coach \u00b7 Boxing',  img:'media/coach-dino.jpg',    bio:'Trained Adriana Lima and has cornered world title fights.'},
+  {name:'Tony Christodoulou',  role:'Muay Thai \u00b7 MMA',      img:'media/coach-tony.jpg',    bio:'UFC veteran who has cornered UFC, Bellator and Muay Thai world title fights.'},
+  {name:'Luke Rogers',         role:'Muay Thai',            img:'media/coach-luke.jpg',    bio:'Amateur Muay Thai champion.'},
+  {name:'Prof. Ronaldo',       role:'Brazilian Jiu-Jitsu',  img:'media/coach-ronaldo.jpg', bio:"Coral belt and Carlson Gracie Jr.'s first black belt."}
+];
+var VOICES = [
+  {src:'media/testimonial-01.mp4', quote:'Placeholder: member quote goes here.', who:'Member name \u00b7 Boxing'},
+  {src:'media/testimonial-02.mp4', quote:'Placeholder: member quote goes here.', who:'Member name \u00b7 BJJ'},
+  {src:'media/testimonial-03.mp4', quote:'Placeholder: member quote goes here.', who:'Parent \u00b7 Kids program'}
+];
+
+/* ---------- schedule (0=Sun). k = discipline for the filter ---------- */
+var CL=[
+ {n:'Competitive Boxing',s:'Invite only',d:[1,2,3,4,5],t:'08:30',k:'boxing',inv:1},
+ {n:'Boxing',s:'All levels',d:[1,2,3,4,5,6],t:'09:30',k:'boxing'},
+ {n:'Boxing',s:'All levels',d:[1,2,3,4],t:'18:30',k:'boxing'},
+ {n:'Muay Thai',s:'Kicks, knees, clinch',d:[1,2,3,4],t:'19:15',k:'muay'},
+ {n:'Fightsports BJJ',s:'Gi and no-gi',d:[1,3,5],t:'06:30',k:'bjj'},
+ {n:'Fightsports BJJ',s:'Gi and no-gi',d:[1,2,3,4],t:'18:30',k:'bjj'},
+ {n:'Fightsports BJJ',s:'Gi and no-gi',d:[2,4],t:'19:30',k:'bjj'},
+ {n:'Striking BJJ',s:'Striking meets grappling',d:[2,4],t:'17:45',k:'bjj'},
+ {n:'BJJ Gi / No-Gi',s:'Saturday session',d:[6],t:'08:00',k:'bjj'},
+ {n:'Open Mat',s:'Friday night rolls',d:[5],t:'18:30',k:'bjj'},
+ {n:"Lil' Ninjas",s:'Kids program',d:[1,2,3,4],t:'16:30',k:'kids'},
+ {n:'JR Ninjas',s:'Kids program',d:[1,2,3,4],t:'17:00',k:'kids'},
+ {n:'Teens BJJ',s:'Teens program',d:[1,2,3,4],t:'17:45',k:'kids'}
+];
+var DISC=[['all','All'],['boxing','Boxing'],['muay','Muay Thai'],['bjj','BJJ'],['kids','Kids']];
+
+/* ==========================================================
+   helpers
+   ========================================================== */
+function $(id){return document.getElementById(id)}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function fname(src){return src||'(no file set)'}
+function slot(kind,label,src){
+  var d=document.createElement('div');d.className='slot';
+  d.innerHTML='<div class="slot-in"><div class="ic">'+(kind==='video'?'\u25b6':'\u25fc')+'</div><div class="k">'+esc(label)+'</div><code>'+esc(fname(src))+'</code></div>';
+  return d}
+/* builds a photo or video; swaps in a placeholder if the file is missing */
+function mediaEl(item,label,opts){
+  opts=opts||{};
+  var wrap=document.createElement('div');wrap.className='media';
+  var swap=function(){var s=slot(item.type,label,item.src);if(wrap.parentNode)wrap.parentNode.replaceChild(s,wrap)};
+  if(!item.src){setTimeout(swap);return wrap}
+  if(item.type==='video'){
+    var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='metadata';
+    if(item.poster)v.poster=item.poster;
+    v.addEventListener('error',swap);v.src=item.src;
+    if(opts.autoplay!==false)vidObs(v);
+    wrap.appendChild(v);
+  }else{
+    var im=new Image();im.loading='lazy';im.alt=item.alt||label;im.onerror=swap;im.src=item.src;wrap.appendChild(im);
+  }
+  return wrap}
+/* play videos only while on screen */
+var vio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35}):null;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vidObs(v){if(vio&&!reduce)vio.observe(v)}
+
+/* phone links */
+document.querySelectorAll('[data-phone-link]').forEach(function(a){a.href='tel:'+CONFIG.phone});
+document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent=CONFIG.phoneDisplay});
+
+/* ribbon */
+(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),h='';
+ for(var k=0;k<3;k++)t.forEach(function(x){h+='<span>'+esc(x)+'</span>'});$('ribbon').innerHTML=h+h})();
+
+/* header turns solid on scroll */
+var hdr=$('hdr');function onScroll(){hdr.classList.toggle('solid',scrollY>40)}addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* hero video */
+(function(){var hm=$('heroMedia');
+ var showPoster=function(){hm.innerHTML='';if(CONFIG.heroPoster){var im=new Image();im.src=CONFIG.heroPoster;im.alt='';hm.appendChild(im)}
+   var s=slot('video','Hero video',CONFIG.heroVideo);s.style.background='transparent';s.style.border='none';hm.appendChild(s)};
+ if(!CONFIG.heroVideo){showPoster();return}
+ var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=!reduce;v.playsInline=true;v.setAttribute('playsinline','');
+ if(CONFIG.heroPoster)v.poster=CONFIG.heroPoster;v.addEventListener('error',showPoster);v.src=CONFIG.heroVideo;hm.appendChild(v)})();
+
+/* offer countdown (optional) */
+(function(){if(!CONFIG.offerEnds)return;var end=new Date(CONFIG.offerEnds+'T23:59:59-05:00'),days=Math.ceil((end-new Date())/864e5);
+ if(days<0)return;var el=$('offerLeft');el.hidden=false;el.textContent=days<=1?'Ends tonight':'Ends in '+days+' days'})();
+
+/* copy code */
+$('copyCode').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText('ALI-NEWYEAR'):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='ALI-NEWYEAR'});setTimeout(function(){b.textContent='Copy'},2000)};
+
+/* ==========================================================
+   live schedule
+   ========================================================== */
+var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function mins(t){var p=t.split(':');return +p[0]*60+ +p[1]}
+function fmt(m){var h=Math.floor(m/60),mm=m%60,a=h>=12?'PM':'AM';h=h%12||12;return h+':'+(mm<10?'0':'')+mm+' '+a}
+function pad(n){return(n<10?'0':'')+n}
+function et(){var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+ var h=+o.hour;if(h===24)h=0;return{day:DN.indexOf(o.weekday),m:h*60+ +o.minute,s:+o.second}}
+var sel=null,disc='all';
+$('classCount').textContent=CL.reduce(function(a,c){return a+c.d.length},0);
+
+function drawDays(n){var el=$('days');el.innerHTML='';
+ for(var o=0;o<7;o++){(function(i){var b=document.createElement('button');b.type='button';b.className='tab'+(i===sel?' on':'')+(i===n.day?' today':'');
+  b.textContent=i===n.day?'Today':DN[i];b.setAttribute('aria-pressed',i===sel);b.onclick=function(){sel=i;render()};el.appendChild(b)})((n.day+o)%7)}}
+function drawDisc(){var el=$('disc');el.innerHTML='';DISC.forEach(function(d){var b=document.createElement('button');b.type='button';b.className='tab'+(d[0]===disc?' on':'');b.textContent=d[1];b.setAttribute('aria-pressed',d[0]===disc);b.onclick=function(){disc=d[0];render()};el.appendChild(b)})}
+function drawList(n){var list=$('list'),today=sel===n.day;
+ var items=CL.filter(function(c){return c.d.indexOf(sel)>-1&&(disc==='all'||c.k===disc)}).sort(function(a,b){return mins(a.t)-mins(b.t)});
+ $('cardTitle').textContent=(today?'Today \u00b7 ':'')+DL[sel];
+ $('cardCount').textContent=items.length+(items.length===1?' class':' classes');
+ var nx=-1;if(today){for(var i=0;i<items.length;i++){if(mins(items[i].t)>n.m){nx=i;break}}}
+ list.innerHTML='';
+ if(!items.length){list.innerHTML='<div class="empty">'+(sel===0?'Rest day. Recover hard.':'No classes on this card.')+'</div>';return}
+ items.forEach(function(c,i){var cls='bout',chip='';
+  if(today&&mins(c.t)<=n.m){cls+=' done';chip='Done'}
+  else if(i===nx){cls+=' next';var d=mins(c.t)-n.m;chip='Next \u00b7 '+(d>=60?Math.floor(d/60)+'h '+d%60+'m':d+' min')}
+  var r=document.createElement('div');r.className=cls;
+  r.innerHTML='<div class="no">'+pad(i+1)+'</div><div class="tm">'+fmt(mins(c.t))+'</div><div class="nm">'+esc(c.n)+(c.inv?'<span class="tag">Invite</span>':'')+'<small>'+esc(c.s)+'</small></div><div class="act">'+(chip?'<span class="chip">'+chip+'</span>':'<span></span>')+(c.inv?'':'<a class="book" href="#join">Book \u2192</a>')+'</div>';
+  list.appendChild(r)})}
+function render(){var n=et();if(sel===null)sel=n.day;drawDays(n);drawDisc();drawList(n)}
+/* next class across the week, for the round clock */
+function nextClass(n){for(var o=0;o<8;o++){var day=(n.day+o)%7;
+  var it=CL.filter(function(c){return c.d.indexOf(day)>-1&&!c.inv}).sort(function(a,b){return mins(a.t)-mins(b.t)});
+  for(var i=0;i<it.length;i++){var m=mins(it[i].t);if(o>0||m>n.m)return{c:it[i],day:day,o:o,secs:(o*1440+m-n.m)*60-n.s}}}return null}
+function tickClock(){var n=et();$('clock').textContent=DN[n.day]+' '+fmt(n.m);
+ var x=nextClass(n);if(!x)return;var s=x.secs,h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ $('led').textContent=h>=24?Math.floor(h/24)+'d '+pad(h%24)+'h':(h?h+':'+pad(m)+':'+pad(sec):pad(m)+':'+pad(sec));
+ $('ledWhat').textContent=x.c.n;
+ $('ledWhen').textContent=(x.o===0?'Today':x.o===1?'Tomorrow':DL[x.day])+' \u00b7 '+fmt(mins(x.c.t))}
+render();tickClock();setInterval(tickClock,1000);setInterval(function(){var n=et();drawDays(n);drawList(n)},30000);
+
+/* ==========================================================
+   film room
+   ========================================================== */
+var reelTag='All';
+function drawReels(){var r=$('reels');r.innerHTML='';
+ REELS.filter(function(x){return reelTag==='All'||x.tag===reelTag}).forEach(function(x){
+  var c=document.createElement('article');c.className='reel';
+  var f=document.createElement('div');f.className='frame';
+  f.appendChild(mediaEl(x,x.tag+' video'));
+  f.insertAdjacentHTML('beforeend','<span class="badge mono">'+esc(x.tag)+'</span><span class="play" aria-hidden="true">\u25b6</span>');
+  c.appendChild(f);c.insertAdjacentHTML('beforeend','<h4>'+esc(x.title)+'</h4><p class="mono">'+esc(x.sub)+'</p>');
+  c.onclick=function(){openLB(x,x.tag+' video')};
+  r.appendChild(c)})}
+(function(){var tags=['All'];REELS.forEach(function(x){if(tags.indexOf(x.tag)<0)tags.push(x.tag)});var el=$('reelTabs');
+ tags.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='tab'+(t==='All'?' on':'');b.textContent=t;
+  b.onclick=function(){reelTag=t;el.querySelectorAll('.tab').forEach(function(z){z.classList.toggle('on',z===b)});drawReels()};el.appendChild(b)})})();
+drawReels();
+document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=function(){var r=$('reels');r.scrollBy({left:+b.dataset.dir*r.clientWidth*.8,behavior:'smooth'})}});
+
+/* programs */
+(function(){var el=$('progs');PROGRAMS.forEach(function(p){var d=document.createElement('article');d.className='prog fade';
+ var pm=document.createElement('div');pm.className='pm';pm.appendChild(mediaEl(p.media,p.name+' video'));d.appendChild(pm);
+ d.insertAdjacentHTML('beforeend','<div class="prog-b"><div class="num">'+p.n+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.text)+'</p><div class="when mono"><span>'+esc(p.when)+'</span><a href="#schedule" data-k="'+p.key+'">Times \u2192</a></div></div>');
+ d.querySelector('[data-k]').onclick=function(){disc=p.key;render()};
+ el.appendChild(d)})})();
+
+/* coaches */
+(function(){var el=$('coachList');COACHES.forEach(function(c){var d=document.createElement('article');d.className='coach fade';
+ var pic=document.createElement('div');pic.className='pic';pic.appendChild(mediaEl({type:'photo',src:c.img,alt:c.name},c.name+' photo'));d.appendChild(pic);
+ d.insertAdjacentHTML('beforeend','<div class="role mono">'+esc(c.role)+'</div><h4>'+esc(c.name)+'</h4><p>'+esc(c.bio)+'</p>');el.appendChild(d)})})();
+
+/* member video testimonials */
+(function(){var el=$('voices');VOICES.forEach(function(v){var d=document.createElement('article');d.className='voice fade';
+ var m=document.createElement('div');m.className='vm';var item={type:'video',src:v.src};m.appendChild(mediaEl(item,'Member testimonial'));m.style.cursor='pointer';m.onclick=function(){openLB(item,'Member testimonial',true)};d.appendChild(m);
+ d.insertAdjacentHTML('beforeend','<div class="vb"><q>'+esc(v.quote)+'</q><div class="who mono">'+esc(v.who)+'</div></div>');el.appendChild(d)})})();
+
+/* gallery */
+(function(){var m=$('masonry'),ratios=['3/4','1/1','4/5','4/3'];
+ GALLERY.forEach(function(g,i){var it=document.createElement('div');it.className='item';it.dataset.tag=g.tag;
+  var box=document.createElement('div');box.className='box';box.style.aspectRatio=ratios[i%ratios.length];
+  box.appendChild(mediaEl(g,g.tag+(g.type==='video'?' video':' photo')));it.appendChild(box);
+  it.insertAdjacentHTML('beforeend','<span class="cap mono">'+esc(g.tag)+'</span>'+(g.type==='video'?'<span class="vid mono">\u25b6 Video</span>':''));
+  it.onclick=function(){openLB(g,g.tag)};m.appendChild(it)});
+ var tags=['All'];GALLERY.forEach(function(g){if(tags.indexOf(g.tag)<0)tags.push(g.tag)});var f=$('galTabs');
+ tags.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='tab'+(t==='All'?' on':'');b.textContent=t;
+  b.onclick=function(){f.querySelectorAll('.tab').forEach(function(z){z.classList.toggle('on',z===b)});m.querySelectorAll('.item').forEach(function(e){e.style.display=(t==='All'||e.dataset.tag===t)?'':'none'})};f.appendChild(b)})})();
+
+/* lightbox (photos + videos with sound) */
+var lb=$('lb'),stage=$('lbStage');
+function openLB(item,label){stage.innerHTML='';
+ if(item.type==='video'&&item.src){var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.addEventListener('error',function(){stage.innerHTML='';stage.appendChild(slot('video',label,item.src))});v.src=item.src;stage.appendChild(v)}
+ else if(item.src){var im=new Image();im.alt=item.alt||label;im.onerror=function(){stage.innerHTML='';stage.appendChild(slot('photo',label,item.src))};im.src=item.src;stage.appendChild(im)}
+ else stage.appendChild(slot(item.type,label,item.src));
+ lb.classList.add('on');lb.querySelector('.x').focus()}
+function closeLB(){lb.classList.remove('on');stage.innerHTML=''}
+lb.onclick=function(e){if(e.target===lb||e.target.classList.contains('x'))closeLB()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB()});
+
+/* reveal on scroll */
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+ document.querySelectorAll('.fade').forEach(function(e){io.observe(e)})}
+else document.querySelectorAll('.fade').forEach(function(e){e.classList.add('in')});
+</script>
+</div>
