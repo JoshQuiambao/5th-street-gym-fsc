@@ -217,7 +217,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .tl h4{font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;margin:10px 0 6px}
 .fsg .tl p{color:#a8a194;font-size:15px}
 .fsg .coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.fsg .coach .pic{aspect-ratio:4/5;position:relative;margin-bottom:16px}
+.fsg .coach .pic{aspect-ratio:1/1;width:min(100%,250px);position:relative;margin-bottom:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--red)}
+.fsg .coach .pic .slot{border-radius:50%}
 .fsg .coach .pic>*{position:absolute;inset:0}
 .fsg .coach .pic img{filter:grayscale(1) contrast(1.1)}
 .fsg .coach:hover .pic img{filter:none}

@@ -244,7 +244,9 @@ h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
 
 /* ===== coaches ===== */
 .coaches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.coach .pic{aspect-ratio:4/5;position:relative;margin-bottom:16px}
+/* round profile photos with a thin red ring */
+.coach .pic{aspect-ratio:1/1;width:min(100%,250px);position:relative;margin-bottom:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--red)}
+.coach .pic .slot{border-radius:50%}
 .coach .pic>*{position:absolute;inset:0}
 .coach .pic img{filter:grayscale(1) contrast(1.1)}
 .coach:hover .pic img{filter:none}
@@ -685,7 +687,7 @@ var PROGRAMS = [
   {n:'04', name:'Kids',       key:'kids',   media:{type:'video',src:'media/program-kids.mp4',poster:'media/program-kids.jpg'},     text:"Lil' Ninjas, JR Ninjas and Teens BJJ. Confidence, discipline and fun.", when:'4:30 · 5:00 · 5:45 PM Mon–Thu'}
 ];
 var COACHES = [
-  {name:'Dino Spencer',        role:'Head coach · Boxing',  img:'media/coach-dino.jpg',    bio:'Trained Adriana Lima and has cornered world title fights.'},
+  {name:'Dino Spencer',        role:'Head coach · Boxing, Kids, Privates', img:'media/coach-dino.jpg',    bio:'Trained Adriana Lima and has cornered world title fights.'},
   {name:'Tony Christodoulou',  role:'Muay Thai · MMA',      img:'media/coach-tony.jpg',    bio:'UFC veteran who has cornered UFC, Bellator and Muay Thai world title fights.'},
   {name:'Luke Rogers',         role:'Muay Thai',            img:'media/coach-luke.jpg',    bio:'Amateur Muay Thai champion.'},
   {name:'Prof. Ronaldo',       role:'Brazilian Jiu-Jitsu',  img:'media/coach-ronaldo.jpg', bio:"Coral belt and Carlson Gracie Jr.'s first black belt."}
