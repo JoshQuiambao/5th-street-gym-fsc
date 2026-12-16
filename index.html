@@ -29,7 +29,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 
 /* ===== offer ribbon ===== */
 .ribbon{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--red);color:#fff;height:34px;overflow:hidden;display:flex;align-items:center;text-decoration:none}
-.ribbon-t{display:flex;width:max-content;animation:slide 38s linear infinite}
+/* moved by script, a screen's width of text at a time: iPhone Safari leaves very wide moving strips blank */
+.ribbon-t{display:flex;width:max-content;will-change:transform}
 .ribbon span{padding:0 22px;white-space:nowrap}
 .ribbon span::after{content:'✦';margin-left:44px;opacity:.7}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -74,8 +75,9 @@ nav.main a:hover{color:#fff}
 .hero-media .slot{position:absolute;inset:0;border:none;border-radius:0}
 .hero-media .slot .slot-in{left:auto;right:32px;top:124px;transform:none;width:auto;text-align:right;display:flex;gap:12px;align-items:center}.hero-media .slot .slot-in .ic{margin:0;width:38px;height:38px;font-size:13px}.hero-media .slot .slot-in .k{font-size:16px}.hero-media .slot .slot-in code{margin:0}
 .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:end;position:relative}
-.kicker{display:flex;gap:14px;align-items:center;color:var(--aqua);margin-bottom:22px}
-.kicker::before{content:'';width:34px;height:2px;background:var(--aqua)}
+/* plain block with an inline rule: the flex version broke into odd columns in iPhone Safari */
+.kicker{display:block;color:var(--aqua);margin-bottom:22px;line-height:1.7}
+.kicker::before{content:'';display:inline-block;vertical-align:middle;width:34px;height:2px;background:var(--aqua);margin:-2px 14px 0 0}
 .hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(64px,10.8vw,176px);line-height:.8;letter-spacing:-.01em}
 .hero h1 .r{color:var(--red)}
 .hero h1 .o{-webkit-text-stroke:2px #fff;color:transparent}
@@ -356,7 +358,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- ===== New Year's offer ribbon ===== -->
 <a class="ribbon mono" href="#join" aria-label="New Year's special: first month free. Claim it.">
-  <div class="ribbon-t" id="ribbon"></div>
+  <div class="ribbon-t" id="ribbon"><span>New Year&rsquo;s special: first month free</span></div>
 </a>
 
 <!-- ===== header ===== -->
@@ -747,9 +749,18 @@ function vidObs(v){if(vio&&!reduce)vio.observe(v)}
 document.querySelectorAll('[data-phone-link]').forEach(function(a){a.href='tel:'+CONFIG.phone});
 document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent=CONFIG.phoneDisplay});
 
-/* ribbon */
-(function(){var t='New Year’s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing · Muay Thai · BJJ · Kids|Tap to claim your spot →'.split('|'),h='';
- for(var k=0;k<3;k++)t.forEach(function(x){h+='<span>'+esc(x)+'</span>'});$('ribbon').innerHTML=h+h})();
+/* ribbon: scrolling offer ticker. Only enough phrases to cover the screen exist at once;
+   the first one moves to the end as it scrolls off, so the moving strip stays small. */
+(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),
+ el=$('ribbon'),n=0,x=0,last=0,speed=70;/* px per second */
+ el.innerHTML='';
+ function fill(){var guard=0;while(el.offsetWidth<innerWidth+700&&guard++<40){var s=document.createElement('span');s.textContent=t[n++%t.length];el.appendChild(s)}}
+ fill();addEventListener('resize',fill);
+ if(reduce)return;
+ function step(ts){
+  if(last){x-=Math.min(ts-last,100)*speed/1000;var f=el.firstElementChild,w=f.offsetWidth;if(-x>=w){x+=w;el.appendChild(f)}}
+  last=ts;el.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';requestAnimationFrame(step)}
+ requestAnimationFrame(step)})();
 
 /* header turns solid on scroll */
 var hdr=$('hdr');function onScroll(){hdr.classList.toggle('solid',scrollY>40)}addEventListener('scroll',onScroll,{passive:true});onScroll();

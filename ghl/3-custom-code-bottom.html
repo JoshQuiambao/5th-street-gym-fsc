@@ -141,9 +141,18 @@ function vidObs(v){if(vio&&!reduce)vio.observe(v)}
 document.querySelectorAll('[data-phone-link]').forEach(function(a){a.href='tel:'+CONFIG.phone});
 document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent=CONFIG.phoneDisplay});
 
-/* ribbon */
-(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),h='';
- for(var k=0;k<3;k++)t.forEach(function(x){h+='<span>'+esc(x)+'</span>'});$('ribbon').innerHTML=h+h})();
+/* ribbon: scrolling offer ticker. Only enough phrases to cover the screen exist at once;
+   the first one moves to the end as it scrolls off, so the moving strip stays small. */
+(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),
+ el=$('ribbon'),n=0,x=0,last=0,speed=70;/* px per second */
+ el.innerHTML='';
+ function fill(){var guard=0;while(el.offsetWidth<innerWidth+700&&guard++<40){var s=document.createElement('span');s.textContent=t[n++%t.length];el.appendChild(s)}}
+ fill();addEventListener('resize',fill);
+ if(reduce)return;
+ function step(ts){
+  if(last){x-=Math.min(ts-last,100)*speed/1000;var f=el.firstElementChild,w=f.offsetWidth;if(-x>=w){x+=w;el.appendChild(f)}}
+  last=ts;el.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';requestAnimationFrame(step)}
+ requestAnimationFrame(step)})();
 
 /* header turns solid on scroll */
 var hdr=$('hdr');function onScroll(){hdr.classList.toggle('solid',scrollY>40)}addEventListener('scroll',onScroll,{passive:true});onScroll();
