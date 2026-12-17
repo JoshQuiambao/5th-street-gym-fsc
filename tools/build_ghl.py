@@ -123,7 +123,8 @@ def main():
     top, bottom = body.split('</main>', 1)
     top = re.sub(r'\s*<!-- GHL:FORM-START.*?<!-- GHL:FORM-END -->', '', top, flags=re.S)
     top = top.replace('class="pad join"', 'class="pad join ghl"', 1)
-    top = top.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"', 1)
+    top = top.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"')
+    bottom = bottom.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"')
     assert "assetBase: ''" in bottom, 'CONFIG.assetBase not found in index.html'
     bottom = bottom.replace("assetBase: ''", "assetBase: '" + ASSET_BASE + "'", 1)
 

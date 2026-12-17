@@ -118,7 +118,6 @@ nav.main a:hover{color:#fff}
 section{position:relative}
 .pad{padding:120px 0}
 .eyebrow{color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.eyebrow::before{content:attr(data-n);font-family:var(--stencil);font-size:15px;letter-spacing:.04em;border:2px solid currentColor;padding:2px 7px 0}
 h2{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(52px,8vw,124px);line-height:.82;letter-spacing:-.005em;margin-bottom:24px}
 h2 .r{color:var(--red)}
 h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
@@ -308,6 +307,14 @@ h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
 /* ===== footer ===== */
 footer{background:var(--ink);color:#d9d2c3;padding:90px 0 40px}
 .fgrid{display:grid;grid-template-columns:1.1fr .9fr 1.3fr;gap:40px}
+.flogo{position:relative;display:inline-block}
+.flogo img{height:120px;width:auto;display:block}
+.flogo .gloves{left:10px;top:64px;width:95px;height:95px}
+/* footer silhouettes: Muay Thai and BJJ, animated in the SVG itself */
+.fx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:440px}
+.fx-card{margin:0;background:var(--paper);padding:10px 10px 8px;display:flex;flex-direction:column;justify-content:flex-end}
+.fx{width:100%;height:auto;display:block}
+.fx-card figcaption{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-top:6px}
 .fbig{font-family:var(--display);font-weight:900;font-size:clamp(48px,6vw,90px);line-height:.82;text-transform:uppercase;color:#fff}
 .fbig span{color:var(--red)}
 footer h5{color:var(--aqua);margin-bottom:12px}
@@ -361,6 +368,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .progs,.coaches,.voices,.tl,.join.ghl .steps{grid-template-columns:1fr}
  .masonry{columns:2;column-gap:10px}
  .fgrid{grid-template-columns:1fr}
+ .flogo img{height:100px}.flogo .gloves{left:8px;top:53px;width:79px;height:79px}
  .form-card{box-shadow:6px 6px 0 var(--ink)}
  footer{padding-bottom:110px}
  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink);border-top:1px solid var(--dline)}
@@ -411,11 +419,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </svg>
     </a>
     <nav class="main mono" aria-label="Main">
-      <a href="#schedule">Schedule</a><a href="#film">Film Room</a><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#members">Members</a><a href="#gallery">Gallery</a>
+      <a href="#schedule">Schedule</a><a href="#film">Film Room</a><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#members">Members</a>
     </nav>
     <div class="hcta">
       <a class="hphone mono" data-phone-link><span data-phone-text></span></a>
-      <a class="btn red sm" href="#join">Claim free month</a>
+      <a class="btn red sm" href="#join">Join the team</a>
     </div>
   </div>
 </header>
@@ -460,11 +468,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         </div>
       </div>
     </div>
-    <div class="hero-foot">
-      <div><b>19<i>50</i></b><span class="mono">Doors first opened</span></div>
-      <div><b>4</b><span class="mono">Disciplines, one roof</span></div>
-      <div><b id="classCount">0</b><span class="mono">Classes every week</span></div>
-      <div><b>$<i>0</i></b><span class="mono">Your first month</span></div>
     </div>
   </div>
 </section>
@@ -473,7 +476,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <section id="schedule" class="pad light">
   <div class="wrap sched">
     <div class="sched-side fade">
-      <div class="eyebrow mono" data-n="01">Live schedule</div>
+      <div class="eyebrow mono">Live schedule</div>
       <h2>Tonight's<br><span class="r">card.</span></h2>
       <p class="sub">Pick a day, pick your discipline, show up. Times are Miami Beach time and the card updates live.</p>
       <div class="livebox">
@@ -497,7 +500,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head-row">
       <div>
-        <div class="eyebrow mono" data-n="02">Film room</div>
+        <div class="eyebrow mono">Film room</div>
         <h2>Watch the<br><span class="r">work.</span></h2>
         <p class="sub">Real rounds, real members, real coaching. No stock footage. This is what a Tuesday night looks like at 5th Street.</p>
       </div>
@@ -513,7 +516,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head-row">
       <div>
-        <div class="eyebrow mono" data-n="03">Programs</div>
+        <div class="eyebrow mono">Programs</div>
         <h2>Four ways<br>to <span class="r">fight.</span></h2>
       </div>
       <p class="sub">Never thrown a punch? Good. Every class runs technique first, and coaches pair you by level.</p>
@@ -533,7 +536,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <!-- ===== HERITAGE ===== -->
 <section class="pad deco">
   <div class="wrap">
-    <div class="eyebrow mono" data-n="04" style="color:var(--aqua)">Since 1950</div>
+    <div class="eyebrow mono" style="color:var(--aqua)">Since 1950</div>
     <h2>Same corner.<br><span class="r">Same hunger.</span></h2>
     <p class="sub">Champions sharpened up on this corner of Miami Beach. The building changed. The work didn't.</p>
     <div class="tl">
@@ -550,7 +553,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head-row">
       <div>
-        <div class="eyebrow mono" data-n="05">Coaches</div>
+        <div class="eyebrow mono">Coaches</div>
         <h2>Your<br><span class="r">corner.</span></h2>
       </div>
       <p class="sub">The coaching is why you stay. World title corners, UFC experience and a Gracie lineage, all on one mat.</p>
@@ -564,7 +567,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="head-row">
       <div>
-        <div class="eyebrow mono" data-n="06">Members</div>
+        <div class="eyebrow mono">Members</div>
         <h2>Straight from<br><span class="r">the mats.</span></h2>
       </div>
     </div>
@@ -572,26 +575,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- ===== GALLERY ===== -->
-<section id="gallery" class="pad dark">
-  <div class="wrap">
-    <div class="head-row">
-      <div>
-        <div class="eyebrow mono" data-n="07">Inside the gym</div>
-        <h2>The <span class="r">gallery.</span></h2>
-      </div>
-      <a class="mono" style="color:var(--aqua);text-decoration:none" href="https://www.instagram.com/5thstreetfightsports/" target="_blank" rel="noopener">More on Instagram →</a>
-    </div>
-    <div class="tabs" id="galTabs"></div>
-    <div class="masonry" id="masonry" style="margin-top:24px"></div>
-  </div>
-</section>
-
 <!-- ===== JOIN ===== -->
 <section id="join" class="pad join">
   <div class="wrap join-grid">
     <div>
-      <div class="eyebrow mono" data-n="08">New Year's special</div>
+      <div class="eyebrow mono">New Year's special</div>
       <h2>Free month.<br><span class="k">No catch.</span></h2>
       <div class="code"><span class="mono">Code</span><b>ALI-NEWYEAR</b><button class="mono" id="copyCode" type="button">Copy</button></div>
       <ol class="steps">
@@ -634,8 +622,15 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 <footer>
   <div class="wrap fgrid">
     <div>
-      <div class="fbig">5th Street<br><span>Gym FSC</span></div>
+      <a class="flogo" href="#top" aria-label="5th Street Gym FSC, back to top"><img src="logo.png" alt="5th Street Gym FSC"><svg class="gloves" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="3" r="2.6" fill="#7CCFC4"/>
+        <g class="swing">
+          <path d="M50 3 L36 24 M50 3 L64 24" stroke="#f4efe4" stroke-width="1.6" fill="none"/>
+          <g class="gl g1"><use href="#glove" transform="translate(36 22) scale(.86) rotate(8)"/></g>
+          <g class="gl g2"><use href="#glove" transform="translate(64 22) scale(-.86 .86) rotate(8)"/></g>
+        </g>
+      </svg></a>
       <p style="margin-top:20px">615 5th Street, Miami Beach, FL 33139<br>Free parking on site.</p>
+      <div class="fx-row"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fxEdge" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#F1EBDD"/><feComposite in2="d" operator="in" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg><figure class="fx-card"><svg class="fx" viewBox="8 8 156 112" role="img" aria-label="Two Muay Thai fighters trading a kick and a jab"><g fill="#121110" stroke="#121110" stroke-linecap="round" stroke-linejoin="round"><path d="M8 112H164" stroke-width="2"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0;0 0;0 -2;0 0" keyTimes="0;0.28;0.4;0.5;0.62;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0 60 68;0 60 68;-122 60 68;-122 60 68;0 60 68;0 60 68" keyTimes="0;0.28;0.4;0.5;0.62;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M60 68L50 89" stroke-width="9"/><g><animateTransform attributeName="transform" type="rotate" values="0 50 89;0 50 89;18 50 89;18 50 89;0 50 89;0 50 89" keyTimes="0;0.28;0.4;0.5;0.62;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M50 89L43 111" stroke-width="9"/></g></g><g><path d="M60 68L71 89" stroke-width="9"/><g><path d="M71 89L76 111" stroke-width="9"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="0 60 68;0 60 68;-16 60 68;-16 60 68;0 60 68;0 60 68;-10 60 68;-10 60 68;0 60 68;0 60 68" keyTimes="0;0.28;0.4;0.5;0.62;0.7;0.76;0.84;0.92;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M60 68L63 41" stroke-width="15"/><circle cx="66" cy="28" r="8.5" stroke="none"/><g><animateTransform attributeName="transform" type="rotate" values="0 62 44;0 62 44;95 62 44;95 62 44;0 62 44;0 62 44" keyTimes="0;0.28;0.4;0.5;0.62;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M62 44L69 57" stroke-width="7"/><g><animateTransform attributeName="transform" type="rotate" values="0 69 57;0 69 57;40 69 57;40 69 57;0 69 57;0 69 57" keyTimes="0;0.28;0.4;0.5;0.62;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M69 57L73 37" stroke-width="7"/><circle cx="73" cy="37" r="5.5" stroke="none"/></g></g><g><path d="M64 44L77 52" stroke-width="7"/><g><path d="M77 52L84 36" stroke-width="7"/><circle cx="84" cy="36" r="5.5" stroke="none"/></g></g></g></g><g transform="translate(172 0) scale(-1 1)" filter="url(#fxEdge)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 -1;0 -1;0 0;0 0;0 0;0 0;0 0" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.78;0.86;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><g><path d="M60 68L50 89" stroke-width="9"/><g><path d="M50 89L43 111" stroke-width="9"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="0 60 68;0 60 68;-78 60 68;-78 60 68;0 60 68;0 60 68;0 60 68;0 60 68;0 60 68" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.78;0.86;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M60 68L71 89" stroke-width="9"/><g><animateTransform attributeName="transform" type="rotate" values="0 71 89;0 71 89;80 71 89;80 71 89;0 71 89;0 71 89;0 71 89;0 71 89;0 71 89" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.78;0.86;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M71 89L76 111" stroke-width="9"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="0 60 68;0 60 68;0 60 68;0 60 68;0 60 68;6 60 68;6 60 68;0 60 68;0 60 68" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.78;0.86;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M60 68L63 41" stroke-width="15"/><circle cx="66" cy="28" r="8.5" stroke="none"/><g><path d="M62 44L69 57" stroke-width="7"/><g><path d="M69 57L73 37" stroke-width="7"/><circle cx="73" cy="37" r="5.5" stroke="none"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="0 64 44;0 64 44;0 64 44;0 64 44;0 64 44;-38 64 44;-38 64 44;0 64 44;0 64 44" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.78;0.86;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M64 44L77 52" stroke-width="7"/><g><animateTransform attributeName="transform" type="rotate" values="0 77 52;0 77 52;0 77 52;0 77 52;0 77 52;92 77 52;92 77 52;0 77 52;0 77 52" keyTimes="0;0.3;0.4;0.5;0.6;0.7;0.78;0.86;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="2.8s" repeatCount="indefinite"/><path d="M77 52L84 36" stroke-width="7"/><circle cx="84" cy="36" r="5.5" stroke="none"/></g></g></g></g></g></g></svg><figcaption class="mono">Muay Thai</figcaption></figure><figure class="fx-card"><svg class="fx" viewBox="14 30 150 90" role="img" aria-label="Two jiu-jitsu players rolling from closed guard"><g fill="#121110" stroke="#121110" stroke-linecap="round" stroke-linejoin="round"><path d="M14 112H164" stroke-width="2"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-2 0;0 0;0 0" keyTimes="0;0.3;0.5;0.7;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><circle cx="31" cy="101" r="9" stroke="none"/><path d="M44 103L82 100" stroke-width="15"/><g><animateTransform attributeName="transform" type="rotate" values="0 50 99;0 50 99;-8 50 99;0 50 99;0 50 99" keyTimes="0;0.3;0.5;0.7;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><path d="M50 99L64 84" stroke-width="7"/><g><path d="M64 84L86 92" stroke-width="7"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="0 82 100;0 82 100;-14 82 100;0 82 100;0 82 100" keyTimes="0;0.3;0.5;0.7;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><path d="M82 100L104 62" stroke-width="9"/><g><animateTransform attributeName="transform" type="rotate" values="0 104 62;0 104 62;10 104 62;0 104 62;0 104 62" keyTimes="0;0.3;0.5;0.7;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><path d="M104 62L142 70" stroke-width="9"/></g></g></g><g filter="url(#fxEdge)"><g><path d="M136 96L126 111" stroke-width="10"/><g><path d="M126 111L158 111" stroke-width="10"/></g></g><g><animateTransform attributeName="transform" type="rotate" values="0 136 96;0 136 96;-14 136 96;0 136 96;0 136 96" keyTimes="0;0.3;0.5;0.7;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><path d="M136 96L118 66" stroke-width="16"/><circle cx="111" cy="55" r="9" stroke="none"/><g><animateTransform attributeName="transform" type="rotate" values="0 119 70;0 119 70;10 119 70;0 119 70;0 119 70" keyTimes="0;0.3;0.5;0.7;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" dur="3.4s" repeatCount="indefinite"/><path d="M119 70L104 86" stroke-width="7"/><g><path d="M104 86L88 96" stroke-width="7"/></g></g></g></g></g></svg><figcaption class="mono">Jiu-Jitsu</figcaption></figure></div>
     </div>
     <div>
       <h5 class="mono">Contact</h5>
@@ -814,7 +809,7 @@ function pad(n){return(n<10?'0':'')+n}
 function et(){var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
  var h=+o.hour;if(h===24)h=0;return{day:DN.indexOf(o.weekday),m:h*60+ +o.minute,s:+o.second}}
 var sel=null,disc='all';
-$('classCount').textContent=CL.reduce(function(a,c){return a+c.d.length},0);
+if($('classCount'))$('classCount').textContent=CL.reduce(function(a,c){return a+c.d.length},0);
 
 function drawDays(n){var el=$('days');el.innerHTML='';
  for(var o=0;o<7;o++){(function(i){var b=document.createElement('button');b.type='button';b.className='tab'+(i===sel?' on':'')+(i===n.day?' today':'');
@@ -876,6 +871,9 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
  var pic=document.createElement('div');pic.className='pic';pic.appendChild(mediaEl({type:'photo',src:c.img,alt:c.name},c.name+' photo'));d.appendChild(pic);
  d.insertAdjacentHTML('beforeend','<div class="role mono">'+esc(c.role)+'</div><h4>'+esc(c.name)+'</h4><p>'+esc(c.bio)+'</p>');el.appendChild(d)})})();
 
+/* footer silhouettes hold still for reduced-motion users */
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)[].forEach.call(document.querySelectorAll('svg.fx'),function(v){v.pauseAnimations&&v.pauseAnimations()});
+
 /* footer year stays current */
 [].forEach.call(document.querySelectorAll('[data-year]'),function(e){e.textContent=new Date().getFullYear()});
 
@@ -891,7 +889,7 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
  d.insertAdjacentHTML('beforeend','<div class="vb">'+(v.title?'<h3>'+esc(v.title)+'</h3>':'')+(v.quote?'<q>'+esc(v.quote)+'</q>':'')+'<div class="who mono">'+esc(v.who)+'</div><p class="mono" style="margin-top:18px;color:var(--red)">Tap to watch with sound &#9654;</p></div>');el.appendChild(d)})})();
 
 /* gallery */
-(function(){var m=$('masonry'),ratios=['3/4','1/1','4/5','4/3'];
+(function(){var m=$('masonry'),ratios=['3/4','1/1','4/5','4/3'];if(!m)return; /* gallery section removed for now */
  GALLERY.forEach(function(g,i){var it=document.createElement('div');it.className='item';it.dataset.tag=g.tag;
   var box=document.createElement('div');box.className='box';box.style.aspectRatio=ratios[i%ratios.length];
   box.appendChild(mediaEl(g,g.tag+(g.type==='video'?' video':' photo')));it.appendChild(box);
