@@ -158,6 +158,11 @@ def main():
     fonts = re.search(r'<link href="https://fonts\.googleapis\.com/css2[^>]+>', html).group(0)
     body = between(html, '<body>', '</body>')
 
+    whole = body.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"')
+    whole = whole.replace('src="media/', 'src="' + ASSET_BASE + 'media/')
+    whole = whole.replace("assetBase: ''", "assetBase: '" + ASSET_BASE + "'", 1)
+    whole = re.sub(r'<!-- GHL:FORM-(START|END)[^>]*-->', '', whole)
+
     top, bottom = body.split('</main>', 1)
     top = re.sub(r'\s*<!-- GHL:FORM-START.*?<!-- GHL:FORM-END -->', '', top, flags=re.S)
     top = top.replace('class="pad join"', 'class="pad join ghl"', 1)
@@ -190,10 +195,19 @@ def main():
         '<div class="fsg">' + bottom + '</div>\n'
     )
 
+    block_all = (
+        '<!-- 5th Street Gym redesign, ALL-IN-ONE: paste this whole file into ONE Custom JS/HTML element. '
+        'Includes the New Years Special form. Generated from index.html by tools/build_ghl.py. -->\n'
+        + head.split('-->', 1)[1].lstrip()
+        + '<div class="fsg fsg-a">' + whole + '</div>\n'
+    )
+
+    check_balance('all-in-one', block_all)
     check_balance('top block', block_top)
     check_balance('bottom block', block_bottom)
     os.makedirs(OUT, exist_ok=True)
-    for name, data in [('1-header-tracking-code.html', head),
+    for name, data in [('0-all-in-one.html', block_all),
+                       ('1-header-tracking-code.html', head),
                        ('2-custom-code-top.html', block_top),
                        ('3-custom-code-bottom.html', block_bottom)]:
         with open(os.path.join(OUT, name), 'w', encoding='utf-8') as f:

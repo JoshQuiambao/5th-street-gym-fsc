@@ -10,6 +10,12 @@ Don't edit these files by hand. Edit `index.html`, then rebuild them:
 python3 tools/build_ghl.py
 ```
 
+## Easiest: one block (recommended)
+
+Paste **[0-all-in-one.html](https://raw.githubusercontent.com/JoshQuiambao/5th-street-gym-fsc/main/ghl/0-all-in-one.html)** into a single Custom JS/HTML element in one section. It contains the styles, the whole page, the New Years Special form (embedded) and the footer. No other sections or tracking code needed. If you use this, leave the Header tracking code empty and don't add files 1-3.
+
+The numbered files below are the older multi-section setup.
+
 ## Before you start
 
 - Write down today's Control numbers, or plan to start a fresh split test, because
