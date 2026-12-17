@@ -266,14 +266,17 @@ h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
 .voice .vb{padding:22px}
 .voice h3{font-family:var(--display);font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase;margin-bottom:12px}
 .voice q{font-family:'Archivo',sans-serif;font-size:18px;line-height:1.4;font-style:italic;quotes:"\201C" "\201D";color:#3a362f}
-/* a single testimonial: video beside the words instead of a lone narrow card */
+/* one or two testimonials: video beside the words instead of lone narrow cards */
 .voices.solo{grid-template-columns:1fr}
-.voices.solo .voice{display:grid;grid-template-columns:minmax(0,380px) 1fr;align-items:center}
-.voices.solo .voice .vm{border-bottom:none;border-right:2px solid var(--ink)}
+.voices.duo{grid-template-columns:1fr 1fr}
+.voices.wide .voice{display:grid;grid-template-columns:minmax(0,380px) 1fr;align-items:center}
+.voices.duo .voice{grid-template-columns:45% 1fr}
+.voices.wide .voice .vm{border-bottom:none;border-right:2px solid var(--ink)}
 .voices.solo .voice .vb{padding:40px}
 .voices.solo .voice h3{font-size:clamp(34px,4vw,56px)}
 .voices.solo .voice q{font-size:22px}
-@media(max-width:700px){.voices.solo .voice{grid-template-columns:1fr}.voices.solo .voice .vm{border-right:none;border-bottom:2px solid var(--ink)}.voices.solo .voice .vb{padding:22px}}
+@media(max-width:1000px){.voices.duo{grid-template-columns:1fr}.voices.duo .voice{grid-template-columns:minmax(0,320px) 1fr}}
+@media(max-width:700px){.voices.wide .voice{grid-template-columns:1fr}.voices.wide .voice .vm{border-right:none;border-bottom:2px solid var(--ink)}.voices.wide .voice .vb{padding:22px}}
 .voice .who{margin-top:12px;color:var(--mute)}
 
 /* ===== join ===== */
@@ -708,7 +711,7 @@ var COACHES = [
 /* quotes are members' own words only. hide:true keeps a card off the page until it has a real testimonial */
 var VOICES = [
   {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members'},
-  {hide:true, src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', title:'Nervous to start?', quote:'', who:'5th Street members'},
+  {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members'},
   {hide:true, src:'media/testimonial-03.mp4', quote:'', who:''}
 ];
 
@@ -875,9 +878,9 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
 (function(){var el=$('voices'),list=VOICES.filter(function(v){return !v.hide});
  /* no real testimonials yet: hide the whole Members section */
  if(!list.length){el.closest('section').style.display='none';return}
- if(list.length===1)el.classList.add('solo');
+ if(list.length<3)el.classList.add('wide',list.length===1?'solo':'duo');
  list.forEach(function(v){var d=document.createElement('article');d.className='voice fade';
- var m=document.createElement('div');m.className='vm';var item={type:'video',src:v.src,poster:v.poster};m.appendChild(mediaEl(item,'Member testimonial'));
+ var m=document.createElement('div');m.className='vm';var item={type:'video',src:v.src,poster:v.poster};var me=mediaEl(item,'Member testimonial');if(v.pos)[].forEach.call(me.querySelectorAll('video,img'),function(x){x.style.objectPosition=v.pos});m.appendChild(me);
  m.insertAdjacentHTML('beforeend','<span class="badge mono">Members</span><span class="play" aria-hidden="true">&#9654;</span>');
  d.onclick=function(){openLB(item,'Member testimonial')};d.style.cursor='pointer';d.appendChild(m);
  d.insertAdjacentHTML('beforeend','<div class="vb">'+(v.title?'<h3>'+esc(v.title)+'</h3>':'')+(v.quote?'<q>'+esc(v.quote)+'</q>':'')+'<div class="who mono">'+esc(v.who)+'</div><p class="mono" style="margin-top:18px;color:var(--red)">Tap to watch with sound &#9654;</p></div>');el.appendChild(d)})})();
