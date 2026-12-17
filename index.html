@@ -964,7 +964,7 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
   var p0=ph.shadow;for(var s in ph)ph[s]=(ph[s]+dt*speed/D[s])%1;
   /* each shadowboxer punch lands on the palm tree: it rocks back and settles */
   if(palm){var p1=ph.shadow;HITS.forEach(function(h){if(p1<p0?(h>p0||h<=p1):(h>p0&&h<=p1))hitAt=t});
-   var e=(t-hitAt)/1000,a=e<1.2?-7*Math.exp(-4.5*e)*Math.sin(e*22):0;palm.setAttribute('transform','rotate('+a.toFixed(2)+' 41 130)')}
+   var e=(t-hitAt)/1000,a=e<1.4?-12*Math.exp(-3.6*e)*Math.sin(e*19):0;palm.setAttribute('transform','rotate('+a.toFixed(2)+' 41 130)')}
   draw();requestAnimationFrame(tick)}
  draw();
  if(still)return;
