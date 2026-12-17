@@ -125,6 +125,8 @@ def main():
     top = top.replace('class="pad join"', 'class="pad join ghl"', 1)
     top = top.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"')
     bottom = bottom.replace('src="logo.png"', 'src="' + ASSET_BASE + 'logo.png"')
+    top = top.replace('src="media/', 'src="' + ASSET_BASE + 'media/')
+    bottom = bottom.replace('src="media/', 'src="' + ASSET_BASE + 'media/')
     assert "assetBase: ''" in bottom, 'CONFIG.assetBase not found in index.html'
     bottom = bottom.replace("assetBase: ''", "assetBase: '" + ASSET_BASE + "'", 1)
 
