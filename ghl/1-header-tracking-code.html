@@ -285,6 +285,10 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-
 .fsg .hstage{display:none}
 .fsg .fx-palm{width:calc(81*var(--u));height:calc(117*var(--u));flex:none;margin-right:calc(-44*var(--u))}
 .fsg .fgrp{display:flex;align-items:flex-end;flex:none}
+.fsg .kidz{flex:none;width:calc(160*var(--u));height:calc(104*var(--u));pointer-events:none}
+.fsg .kidz svg{width:100%;height:100%;overflow:visible;display:block}
+.fsg .hstage{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fsg .hstage:focus-visible{outline:2px solid var(--aqua);outline-offset:4px}
 .fsg .fstage .fx-shadow{transform:scaleX(-1)}
 .fsg .flogo{position:relative;display:block;flex:none;background:none;border:0;margin:0;padding:0 0 8px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .fsg .flogo img{height:var(--lh);width:auto;display:block}
@@ -361,6 +365,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-
 .fsg .masonry{columns:2;column-gap:10px}
 .fsg .fgrid{grid-template-columns:1fr}
 .fsg .fstage{--u:.6px;--lh:56px;gap:5px}
+.fsg .kidz{position:absolute;right:0;bottom:0;z-index:3}
 .fsg .hstage{--u:.52px;display:flex;align-items:flex-end;gap:8px;align-self:flex-end;margin-left:auto;padding-bottom:4px}
 .fsg .hstage .fx-shadow{transform:scaleX(-1)}
 .fsg .fgrid{gap:28px}
