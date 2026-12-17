@@ -85,8 +85,11 @@ nav.main a:hover{color:#fff}
 .hero-media .slot .slot-in{left:auto;right:32px;top:124px;transform:none;width:auto;text-align:right;display:flex;gap:12px;align-items:center}.hero-media .slot .slot-in .ic{margin:0;width:38px;height:38px;font-size:13px}.hero-media .slot .slot-in .k{font-size:16px}.hero-media .slot .slot-in code{margin:0}
 .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:end;position:relative}
 /* plain block with an inline rule: the flex version broke into odd columns in iPhone Safari */
-.kicker{display:block;color:var(--aqua);margin-bottom:22px;line-height:1.7}
-.kicker::before{content:'';display:inline-block;vertical-align:middle;width:34px;height:2px;background:var(--aqua);margin:-2px 14px 0 0}
+.kicker{display:block;color:var(--red);margin-bottom:22px;line-height:1.7}
+.kicker a{color:inherit;text-decoration-color:currentColor}
+.kicker b{font-family:var(--stencil);font-weight:900;font-size:22px;letter-spacing:.08em;color:#fff;vertical-align:-2px;white-space:nowrap}
+.hero h1 sup{font-size:.42em;line-height:1;vertical-align:top;position:relative;top:.06em;margin-left:.03em;letter-spacing:0}
+.kicker::before{content:'';display:inline-block;vertical-align:middle;width:34px;height:2px;background:var(--red);margin:-2px 14px 0 0}
 .hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(50px,9vw,150px);line-height:.8;letter-spacing:-.01em}
 .hero h1 .r{color:var(--red)}
 .hero h1 .o{-webkit-text-stroke:2px #fff;color:transparent}
@@ -518,8 +521,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="kicker mono">615 5th Street · Miami Beach · <b style="color:#fff;white-space:nowrap">Free parking</b></div>
-        <h1>5th Street<br><span class="fs"><span class="r">Fight</span><img class="fsc" src="media/fsc-logo.png" alt="" width="157" height="312"><span class="o">sports</span></span></h1>
+        <div class="kicker mono">615 5th Street · Miami Beach · <b>Free parking</b></div>
+        <h1>5<sup>th</sup> Street<br><span class="fs"><span class="r">Fight</span><img class="fsc" src="media/fsc-logo.png" alt="" width="157" height="312"><span class="o">sports</span></span></h1>
         <p class="lede">Boxing, Muay Thai, BJJ and kids programs on the most storied corner in Miami Beach. <b>Your first month is free</b> when you sign up<span class="gear">, plus gloves or a rashguard</span>.</p>
         <div class="cta">
           <a class="btn red" href="#join">Book your free month →</a>

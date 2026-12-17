@@ -71,8 +71,11 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-
 .fsg .hero-media .slot .slot-in .k{font-size:16px}
 .fsg .hero-media .slot .slot-in code{margin:0}
 .fsg .hero-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:48px;align-items:end;position:relative}
-.fsg .kicker{display:block;color:var(--aqua);margin-bottom:22px;line-height:1.7}
-.fsg .kicker::before{content:'';display:inline-block;vertical-align:middle;width:34px;height:2px;background:var(--aqua);margin:-2px 14px 0 0}
+.fsg .kicker{display:block;color:var(--red);margin-bottom:22px;line-height:1.7}
+.fsg .kicker a{color:inherit;text-decoration-color:currentColor}
+.fsg .kicker b{font-family:var(--stencil);font-weight:900;font-size:22px;letter-spacing:.08em;color:#fff;vertical-align:-2px;white-space:nowrap}
+.fsg .hero h1 sup{font-size:.42em;line-height:1;vertical-align:top;position:relative;top:.06em;margin-left:.03em;letter-spacing:0}
+.fsg .kicker::before{content:'';display:inline-block;vertical-align:middle;width:34px;height:2px;background:var(--red);margin:-2px 14px 0 0}
 .fsg .hero h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(50px,9vw,150px);line-height:.8;letter-spacing:-.01em}
 .fsg .hero h1 .r{color:var(--red)}
 .fsg .hero h1 .o{-webkit-text-stroke:2px #fff;color:transparent}
