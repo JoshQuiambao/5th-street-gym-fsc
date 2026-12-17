@@ -36,19 +36,21 @@ python3 tools/build_ghl.py
 7. **Test.** Submit the form once with test details, then check that the
    Control's **Opt-ins** count goes up in the funnel step's Overview.
 
-## Photos and videos
+## Photos, videos and the logo
 
-Inside HighLevel, file names like `01.jpg` or `media/sparring-01.mp4` don't
-point anywhere, so they show as labeled placeholders. To fill them in:
+They load from the GitHub Pages copy of this repo
+(`https://joshquiambao.github.io/5th-street-gym-fsc/`), so there is nothing
+to upload to HighLevel. When a new photo or video goes into `media/` and is
+pushed, it shows up on the HighLevel page too, without re-pasting anything
+unless `index.html` changed.
 
-1. Upload the file to HighLevel's **Media** library and copy its link.
-2. In `index.html`, find the file name in the lists near the bottom
-   (`CONFIG`, `REELS`, `GALLERY`, `PROGRAMS`, `COACHES`, `VOICES`) and
-   replace it with the link.
-3. Rebuild and re-paste `3-custom-code-bottom.html`.
+## Getting the files
 
-The logo works the same way: replace `logo.png` in `index.html` with its
-link, then rebuild and re-paste `2-custom-code-top.html`.
+Open each one as plain text and copy all of it (easiest on a computer):
+
+- https://raw.githubusercontent.com/JoshQuiambao/5th-street-gym-fsc/main/ghl/1-header-tracking-code.html
+- https://raw.githubusercontent.com/JoshQuiambao/5th-street-gym-fsc/main/ghl/2-custom-code-top.html
+- https://raw.githubusercontent.com/JoshQuiambao/5th-street-gym-fsc/main/ghl/3-custom-code-bottom.html
 
 ## If something looks off
 
