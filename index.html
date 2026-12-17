@@ -248,7 +248,9 @@ h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
 .coach .pic{aspect-ratio:1/1;width:min(100%,250px);position:relative;margin-bottom:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--red)}
 .coach .pic .slot{border-radius:50%}
 .coach .pic>*{position:absolute;inset:0}
-.coach .role{color:var(--red)}
+.coach .role{color:var(--red);line-height:1.5}
+/* room for a two-line role, so the names line up across the row */
+@media(min-width:701px){.coach .role{min-height:3em;display:flex;align-items:flex-end}}
 .coach h4{font-family:var(--display);font-weight:900;font-size:36px;line-height:.85;text-transform:uppercase;margin:6px 0 10px}
 .coach p{font-size:15px;color:var(--mute)}
 
@@ -685,8 +687,8 @@ var PROGRAMS = [
   {n:'04', name:'Kids',       key:'kids',   media:{type:'video',src:'media/program-kids.mp4',poster:'media/program-kids.jpg'},     text:"Lil' Ninjas, JR Ninjas and Teens BJJ. Confidence, discipline and fun.", when:'4:30 · 5:00 · 5:45 PM Mon–Thu'}
 ];
 var COACHES = [
-  {name:'Dino Spencer',        role:'Head coach · Boxing, Kids, Privates', img:'media/coach-dino.jpg',    bio:'Trained Adriana Lima and has cornered world title fights.'},
-  {name:'Tony Christodoulou',  role:'Muay Thai · MMA',      img:'media/coach-tony.jpg',    bio:'UFC veteran who has cornered UFC, Bellator and Muay Thai world title fights.'},
+  {name:'Dino Spencer',        role:'Head coach · Owner · Boxing, Kids, Privates', img:'media/coach-dino.jpg',    bio:'Trained Adriana Lima and has cornered world title fights.'},
+  {name:'Tony Christodoulou',  role:'Owner · MMA, BJJ, Privates',      img:'media/coach-tony.jpg',    bio:'UFC veteran who has cornered UFC, Bellator and Muay Thai world title fights.'},
   {name:'Luke Rogers',         role:'Muay Thai',            img:'media/coach-luke.jpg',    bio:'Amateur Muay Thai champion.'},
   {name:'Prof. Ronaldo',       role:'Brazilian Jiu-Jitsu',  img:'media/coach-ronaldo.jpg', bio:"Coral belt and Carlson Gracie Jr.'s first black belt."}
 ];

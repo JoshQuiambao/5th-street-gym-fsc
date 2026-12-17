@@ -220,7 +220,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .coach .pic{aspect-ratio:1/1;width:min(100%,250px);position:relative;margin-bottom:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--red)}
 .fsg .coach .pic .slot{border-radius:50%}
 .fsg .coach .pic>*{position:absolute;inset:0}
-.fsg .coach .role{color:var(--red)}
+.fsg .coach .role{color:var(--red);line-height:1.5}
+@media(min-width:701px){.fsg .coach .role{min-height:3em;display:flex;align-items:flex-end}}
 .fsg .coach h4{font-family:var(--display);font-weight:900;font-size:36px;line-height:.85;text-transform:uppercase;margin:6px 0 10px}
 .fsg .coach p{font-size:15px;color:var(--mute)}
 .fsg .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
