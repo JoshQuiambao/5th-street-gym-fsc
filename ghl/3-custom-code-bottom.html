@@ -269,12 +269,17 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
  var ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
  function at(d,p){var k=d.k,i=0;while(i<k.length-2&&p>k[i+1])i++;var f=(p-k[i])/((k[i+1]-k[i])||1);f=ease(Math.max(0,Math.min(1,f)));
   var a=d.v[i],b=d.v[i+1];return d.t==='r'?a+(b-a)*f:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+ var palm=document.getElementById('palmHit'),HITS=[.1,.42,.74],hitAt=-1e9;
  var ph={thai:0,bjj:0,shadow:0},speed=1,until=0,last=0,on=false,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function draw(){J.forEach(function(j){var d=j.d,v=at(d,ph[d.s]);
   j.e.setAttribute('transform',d.t==='r'?'rotate('+v.toFixed(2)+' '+d.c[0]+' '+d.c[1]+')':'translate('+v[0].toFixed(2)+' '+v[1].toFixed(2)+')')})}
  function tick(t){if(!on)return;var dt=last?Math.min(.05,(t-last)/1000):0;last=t;
   if(until&&t>until){until=0;speed=1;st.classList.remove('fight')}
-  for(var s in ph)ph[s]=(ph[s]+dt*speed/D[s])%1;draw();requestAnimationFrame(tick)}
+  var p0=ph.shadow;for(var s in ph)ph[s]=(ph[s]+dt*speed/D[s])%1;
+  /* each shadowboxer punch lands on the palm tree: it rocks back and settles */
+  if(palm){var p1=ph.shadow;HITS.forEach(function(h){if(p1<p0?(h>p0||h<=p1):(h>p0&&h<=p1))hitAt=t});
+   var e=(t-hitAt)/1000,a=e<1.2?-7*Math.exp(-4.5*e)*Math.sin(e*22):0;palm.setAttribute('transform','rotate('+a.toFixed(2)+' 41 130)')}
+  draw();requestAnimationFrame(tick)}
  draw();
  if(still)return;
  /* run while the footer stage or the phone header stage is on screen */
