@@ -106,10 +106,10 @@ var COACHES = [
   {name:'Ronaldo Delibero',    role:'Brazilian Jiu-Jitsu \u00b7 Coral Belt',  img:'media/coach-ronaldo.jpg', bio:"Coral Belt master practitioner delivering traditional high-level Brazilian Jiu-Jitsu fundamentals and advanced ground control."},
   {name:'Guy Liotta',          role:'Boxing \u00b7 Privates',          img:'media/coach-guy.jpg',     bio:"World class boxing instructor specializing in precision punch mechanics, elite head movement, and ring IQ development."} 
 ];
-/* quotes are members' own words only. hide:true keeps a card off the page until it has a real testimonial */
+/* quotes are members' own words only; why is our copy, shown separately under the quote. hide:true keeps a card off the page until it has a real testimonial */
 var VOICES = [
-  {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members'},
-  {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members'},
+  {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members', why:'Every class starts with technique, and coaches pair you with partners at your level, so nobody gets thrown in the deep end on day one.'},
+  {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members', why:'Never thrown a punch? Your first class is a warm-up, your stance, and one technique drilled with a partner at your level.'},
 ];
 
 /* ---------- schedule (0=Sun). k = discipline for the filter ---------- */
@@ -406,7 +406,7 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
  var m=document.createElement('div');m.className='vm';var item={type:'video',src:v.src,poster:v.poster};var me=mediaEl(item,'Member testimonial');if(v.pos)[].forEach.call(me.querySelectorAll('video,img'),function(x){x.style.objectPosition=v.pos});m.appendChild(me);
  m.insertAdjacentHTML('beforeend','<span class="badge mono">Members</span><span class="play" aria-hidden="true">&#9654;</span>');
  d.onclick=function(){openLB(item,'Member testimonial')};d.style.cursor='pointer';d.appendChild(m);
- d.insertAdjacentHTML('beforeend','<div class="vb">'+(v.title?'<h3>'+esc(v.title)+'</h3>':'')+(v.quote?'<q>'+esc(v.quote)+'</q>':'')+'<div class="who mono">'+esc(v.who)+'</div><p class="mono" style="margin-top:18px;color:var(--red)">Tap to watch with sound &#9654;</p></div>');el.appendChild(d)})})();
+ d.insertAdjacentHTML('beforeend','<div class="vb">'+(v.title?'<h3>'+esc(v.title)+'</h3>':'')+(v.quote?'<q>'+esc(v.quote)+'</q>':'')+'<div class="who mono">'+esc(v.who)+'</div>'+(v.why?'<p class="why">'+esc(v.why)+'</p>':'')+'<p class="mono" style="margin-top:18px;color:var(--red)">Tap to watch with sound &#9654;</p></div>');el.appendChild(d)})})();
 
 /* gallery */
 (function(){var m=$('masonry'),ratios=['3/4','1/1','4/5','4/3'];if(!m)return; /* gallery section removed for now */

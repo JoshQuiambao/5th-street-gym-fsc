@@ -265,6 +265,15 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-
 .fsg .voices.wide .voice .vm{border-right:none;border-bottom:2px solid var(--ink)}
 .fsg .voices.wide .voice .vb{padding:22px}}
 .fsg .voice .who{margin-top:12px;color:var(--mute)}
+.fsg .voice .why{margin-top:16px;padding-left:14px;border-left:3px solid var(--red);font-size:15.5px;line-height:1.5;color:var(--ink)}
+.fsg .try{margin-top:44px;border:2px solid var(--ink);background:var(--ink);color:#fff;box-shadow:8px 8px 0 var(--red);padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:1.2fr 1fr;gap:20px 40px;align-items:center}
+.fsg .try h3{font-family:var(--display);font-weight:900;font-size:clamp(38px,5vw,72px);line-height:.85;text-transform:uppercase}
+.fsg .try h3 span{color:var(--red)}
+.fsg .try ul{list-style:none;display:grid;gap:10px;margin-bottom:24px}
+.fsg .try li{display:flex;gap:12px;align-items:baseline;font-size:17px;color:#e2dccd}
+.fsg .try li::before{content:'';flex:none;width:10px;height:10px;background:var(--red);transform:rotate(45deg) translateY(-1px)}
+.fsg .try .btn.red{box-shadow:5px 5px 0 #fff}
+@media(max-width:800px){.fsg .try{grid-template-columns:1fr}}
 .fsg .join{background:var(--red);color:#fff;overflow:hidden}
 .fsg .join::before{content:'FREE';position:absolute;right:-40px;top:20px;font-family:var(--stencil);font-weight:900;font-size:min(34vw,460px);line-height:.8;color:rgba(0,0,0,.10);pointer-events:none}
 .fsg .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;position:relative}
@@ -607,9 +616,21 @@ html{scroll-behavior:auto}}
       <div>
         <div class="eyebrow mono">Members</div>
         <h2>Straight from<br><span class="r">the mats.</span></h2>
+        <p class="sub">Every member here once stood at the door wondering if they belonged. We asked them the two questions you're asking right now. Tap a card to hear the answers in their own words.</p>
       </div>
     </div>
     <div class="voices" id="voices"></div>
+    <div class="try fade">
+      <h3>Don't take their word for it.<br><span>Take a month.</span></h3>
+      <div>
+        <ul>
+          <li>Your first month is free</li>
+          <li>Boxing, Muay Thai and Brazilian Jiu-Jitsu, every class on the schedule</li>
+          <li class="gear">Free gloves or a rashguard</li>
+        </ul>
+        <a class="btn red" href="#join">Claim your free month &#x2192;</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -760,10 +781,10 @@ var COACHES = [
   {name:'Ronaldo Delibero',    role:'Brazilian Jiu-Jitsu \u00b7 Coral Belt',  img:'media/coach-ronaldo.jpg', bio:"Coral Belt master practitioner delivering traditional high-level Brazilian Jiu-Jitsu fundamentals and advanced ground control."},
   {name:'Guy Liotta',          role:'Boxing \u00b7 Privates',          img:'media/coach-guy.jpg',     bio:"World class boxing instructor specializing in precision punch mechanics, elite head movement, and ring IQ development."} 
 ];
-/* quotes are members' own words only. hide:true keeps a card off the page until it has a real testimonial */
+/* quotes are members' own words only; why is our copy, shown separately under the quote. hide:true keeps a card off the page until it has a real testimonial */
 var VOICES = [
-  {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members'},
-  {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members'},
+  {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members', why:'Every class starts with technique, and coaches pair you with partners at your level, so nobody gets thrown in the deep end on day one.'},
+  {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members', why:'Never thrown a punch? Your first class is a warm-up, your stance, and one technique drilled with a partner at your level.'},
 ];
 
 /* ---------- schedule (0=Sun). k = discipline for the filter ---------- */
@@ -1060,7 +1081,7 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
  var m=document.createElement('div');m.className='vm';var item={type:'video',src:v.src,poster:v.poster};var me=mediaEl(item,'Member testimonial');if(v.pos)[].forEach.call(me.querySelectorAll('video,img'),function(x){x.style.objectPosition=v.pos});m.appendChild(me);
  m.insertAdjacentHTML('beforeend','<span class="badge mono">Members</span><span class="play" aria-hidden="true">&#9654;</span>');
  d.onclick=function(){openLB(item,'Member testimonial')};d.style.cursor='pointer';d.appendChild(m);
- d.insertAdjacentHTML('beforeend','<div class="vb">'+(v.title?'<h3>'+esc(v.title)+'</h3>':'')+(v.quote?'<q>'+esc(v.quote)+'</q>':'')+'<div class="who mono">'+esc(v.who)+'</div><p class="mono" style="margin-top:18px;color:var(--red)">Tap to watch with sound &#9654;</p></div>');el.appendChild(d)})})();
+ d.insertAdjacentHTML('beforeend','<div class="vb">'+(v.title?'<h3>'+esc(v.title)+'</h3>':'')+(v.quote?'<q>'+esc(v.quote)+'</q>':'')+'<div class="who mono">'+esc(v.who)+'</div>'+(v.why?'<p class="why">'+esc(v.why)+'</p>':'')+'<p class="mono" style="margin-top:18px;color:var(--red)">Tap to watch with sound &#9654;</p></div>');el.appendChild(d)})})();
 
 /* gallery */
 (function(){var m=$('masonry'),ratios=['3/4','1/1','4/5','4/3'];if(!m)return; /* gallery section removed for now */
