@@ -58,7 +58,15 @@ nav.main{display:flex;gap:26px}
 nav.main a{text-decoration:none;color:#cfc7b6;transition:color .2s}
 nav.main a:hover{color:#fff}
 .hcta{display:flex;align-items:center;gap:10px}
-.hphone{color:#cfc7b6;text-decoration:none}
+/* header phone: a little iPhone that rings now and then; hover shows the number, tap calls */
+.hphone{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid #5a554c;border-radius:50%;color:#cfc7b6;text-decoration:none;transition:border-color .25s,color .25s}
+.hp-ic{width:15px;height:23px;animation:ring 5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,84%,100%{transform:rotate(0)}86%{transform:rotate(-16deg)}88%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}92%{transform:rotate(10deg)}94%{transform:rotate(-5deg)}96%{transform:rotate(0)}}
+.hp-num{position:absolute;right:calc(100% - 2px);top:50%;transform:translate(10px,-50%);opacity:0;visibility:hidden;white-space:nowrap;background:var(--ink);color:#fff;border:1.5px solid var(--aqua);border-radius:22px;padding:9px 14px;font-size:13px;letter-spacing:.06em;transition:opacity .22s,transform .22s,visibility .22s}
+.hphone::before{content:'';position:absolute;right:100%;top:0;width:14px;height:100%}
+.hphone:hover,.hphone:focus-visible{border-color:var(--aqua);color:var(--aqua)}
+.hphone:hover .hp-num,.hphone:focus-visible .hp-num{opacity:1;visibility:visible;transform:translate(-8px,-50%)}
+.hphone:hover .hp-ic{animation:ring .9s ease-in-out infinite}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-weight:800;text-decoration:none;border:2px solid currentColor;transition:.2s;cursor:pointer;font-size:15px;letter-spacing:.01em;text-transform:uppercase;font-family:var(--display);font-size:19px;line-height:1}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:5px 5px 0 var(--ink)}
 .btn.red:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
@@ -407,7 +415,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .mbar a.alt{background:transparent;border:2px solid #5a554c;flex:.6}
 }
 @media(prefers-reduced-motion:reduce){
- .ribbon-t,.gloves .swing,.gloves .g1,.gloves .g2,.dot{animation:none}
+ .hp-ic,.ribbon-t,.gloves .swing,.gloves .g1,.gloves .g2,.dot{animation:none}
  .fade{opacity:1;transform:none}
  html{scroll-behavior:auto}
 }
@@ -453,7 +461,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <a href="#schedule">Schedule</a><a href="#film">Film Room</a><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#members">Members</a>
     </nav>
     <div class="hcta">
-      <a class="hphone mono" data-phone-link><span data-phone-text></span></a>
+      <a class="hphone mono" data-phone-link aria-label="Call us"><span class="hp-num" data-phone-text></span><svg class="hp-ic" viewBox="0 0 16 24" aria-hidden="true"><rect x="1.6" y="1" width="12.8" height="22" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="5.8" y="3.2" width="4.4" height="1.7" rx=".85" fill="currentColor"/><rect x="5.8" y="19.6" width="4.4" height="1.1" rx=".55" fill="currentColor"/></svg></a>
       <a class="btn red sm" href="#join">Join the team</a>
     </div>
   </div>
@@ -803,6 +811,7 @@ function vidObs(v){if(vio&&!reduce)vio.observe(v)}
 
 /* phone links */
 document.querySelectorAll('[data-phone-link]').forEach(function(a){a.href='tel:'+CONFIG.phone});
+document.querySelectorAll('.hphone').forEach(function(a){a.setAttribute('aria-label','Call '+CONFIG.phoneDisplay)});
 document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent=CONFIG.phoneDisplay});
 
 /* ribbon: scrolling offer ticker. Only enough phrases to cover the screen exist at once;

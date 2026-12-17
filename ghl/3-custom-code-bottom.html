@@ -154,6 +154,7 @@ function vidObs(v){if(vio&&!reduce)vio.observe(v)}
 
 /* phone links */
 document.querySelectorAll('[data-phone-link]').forEach(function(a){a.href='tel:'+CONFIG.phone});
+document.querySelectorAll('.hphone').forEach(function(a){a.setAttribute('aria-label','Call '+CONFIG.phoneDisplay)});
 document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent=CONFIG.phoneDisplay});
 
 /* ribbon: scrolling offer ticker. Only enough phrases to cover the screen exist at once;

@@ -46,7 +46,14 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg nav.main a{text-decoration:none;color:#cfc7b6;transition:color .2s}
 .fsg nav.main a:hover{color:#fff}
 .fsg .hcta{display:flex;align-items:center;gap:10px}
-.fsg .hphone{color:#cfc7b6;text-decoration:none}
+.fsg .hphone{position:relative;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid #5a554c;border-radius:50%;color:#cfc7b6;text-decoration:none;transition:border-color .25s,color .25s}
+.fsg .hp-ic{width:15px;height:23px;animation:ring 5s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes ring{0%,84%,100%{transform:rotate(0)}86%{transform:rotate(-16deg)}88%{transform:rotate(14deg)}90%{transform:rotate(-12deg)}92%{transform:rotate(10deg)}94%{transform:rotate(-5deg)}96%{transform:rotate(0)}}
+.fsg .hp-num{position:absolute;right:calc(100% - 2px);top:50%;transform:translate(10px,-50%);opacity:0;visibility:hidden;white-space:nowrap;background:var(--ink);color:#fff;border:1.5px solid var(--aqua);border-radius:22px;padding:9px 14px;font-size:13px;letter-spacing:.06em;transition:opacity .22s,transform .22s,visibility .22s}
+.fsg .hphone::before{content:'';position:absolute;right:100%;top:0;width:14px;height:100%}
+.fsg .hphone:hover,.fsg .hphone:focus-visible{border-color:var(--aqua);color:var(--aqua)}
+.fsg .hphone:hover .hp-num,.fsg .hphone:focus-visible .hp-num{opacity:1;visibility:visible;transform:translate(-8px,-50%)}
+.fsg .hphone:hover .hp-ic{animation:ring .9s ease-in-out infinite}
 .fsg .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-weight:800;text-decoration:none;border:2px solid currentColor;transition:.2s;cursor:pointer;font-size:15px;letter-spacing:.01em;text-transform:uppercase;font-family:var(--display);font-size:19px;line-height:1}
 .fsg .btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:5px 5px 0 var(--ink)}
 .fsg .btn.red:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
@@ -368,7 +375,7 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .mbar{transition:transform .3s ease}
 .fsg .mbar.away{transform:translateY(115%)}
 .fsg .mbar a.alt{background:transparent;border:2px solid #5a554c;flex:.6}}
-@media(prefers-reduced-motion:reduce){.fsg .ribbon-t,.fsg .gloves .swing,.fsg .gloves .g1,.fsg .gloves .g2,.fsg .dot{animation:none}
+@media(prefers-reduced-motion:reduce){.fsg .hp-ic,.fsg .ribbon-t,.fsg .gloves .swing,.fsg .gloves .g1,.fsg .gloves .g2,.fsg .dot{animation:none}
 .fsg .fade{opacity:1;transform:none}
 html{scroll-behavior:auto}}
 </style>
