@@ -150,6 +150,7 @@ function mediaEl(item,label,opts){
 /* play videos only while on screen */
 var vio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35}):null;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.querySelectorAll('.fx-palm').forEach(function(p){if(p.pauseAnimations)p.pauseAnimations()});
 function vidObs(v){if(vio&&!reduce)vio.observe(v)}
 
 /* phone links */
