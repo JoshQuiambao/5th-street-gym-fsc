@@ -114,6 +114,44 @@ def ascii_only(doc):
     return ''.join(out)
 
 
+def check_balance(name, html):
+    """Fail the build if a block's tags don't nest: inside HighLevel a stray
+    closing tag ends the .fsg wrapper and the rest of the page loses its styles."""
+    from html.parser import HTMLParser
+    void = {'img', 'br', 'meta', 'link', 'input', 'source', 'hr', 'use', 'path', 'circle', 'rect',
+            'feflood', 'fecomposite', 'femorphology', 'femergenode', 'wbr', 'col', 'area', 'base', 'embed', 'param', 'track'}
+    problems = []
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.stack = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag not in void:
+                self.stack.append((tag, self.getpos()))
+
+        def handle_endtag(self, tag):
+            if tag in void:
+                return
+            if not self.stack or self.stack[-1][0] != tag:
+                problems.append('%s: </%s> at line %d does not match %s' % (
+                    name, tag, self.getpos()[0], self.stack[-1] if self.stack else 'nothing open'))
+                for i in range(len(self.stack) - 1, -1, -1):
+                    if self.stack[i][0] == tag:
+                        del self.stack[i:]
+                        break
+            else:
+                self.stack.pop()
+
+    p = P()
+    p.feed(re.sub(r'<(script|style)\b.*?</\1>', '', html, flags=re.S))
+    if p.stack:
+        problems.append('%s: left open %s' % (name, p.stack[:3]))
+    if problems:
+        raise SystemExit('Unbalanced HTML, fix index.html:\n  ' + '\n  '.join(problems))
+
+
 def main():
     html = open(SRC, encoding='utf-8').read()
     css = between(html, '<style>', '</style>')
@@ -152,6 +190,8 @@ def main():
         '<div class="fsg">' + bottom + '</div>\n'
     )
 
+    check_balance('top block', block_top)
+    check_balance('bottom block', block_bottom)
     os.makedirs(OUT, exist_ok=True)
     for name, data in [('1-header-tracking-code.html', head),
                        ('2-custom-code-top.html', block_top),
