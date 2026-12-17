@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>5th Street Gym FSC | Miami Beach Boxing, Muay Thai & BJJ | First Month Free</title>
 <meta name="description" content="Boxing, Muay Thai, BJJ and kids programs at 615 5th Street, Miami Beach. Est. 1950. New Year's special: your first month free.">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#D7261E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -17,18 +17,19 @@
  --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-top,0px))}
+body{position:relative;background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .wrap{max-width:1380px;margin:0 auto;padding:0 32px}
 /* paper grain */
-body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:500;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.06;z-index:500;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 
 /* ===== offer ribbon ===== */
-.ribbon{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--red);color:#fff;height:34px;overflow:hidden;display:flex;align-items:center;text-decoration:none}
+/* the red runs up behind the iPhone status bar, so the page never shows above the banner */
+.ribbon{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--red);color:#fff;height:calc(34px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-shadow:0 -70px 0 40px var(--red);overflow:hidden;display:flex;align-items:center;text-decoration:none}
 /* moved by script, a screen's width of text at a time: iPhone Safari leaves very wide moving strips blank */
 .ribbon-t{display:flex;width:max-content;will-change:transform}
 .ribbon span{padding:0 22px;white-space:nowrap}
@@ -36,7 +37,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;z-
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ===== header ===== */
-header{position:fixed;top:34px;left:0;right:0;z-index:110;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));left:0;right:0;z-index:110;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:rgba(18,17,16,.92);backdrop-filter:blur(10px);border-color:var(--dline)}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
 .brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;position:relative}
@@ -376,7 +377,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .hphone,.hcta .btn{display:none}
  .hbar{height:62px}.brand-logo{height:46px}
  .gloves{left:3px;top:31px;width:36px;height:36px}
- .hero{padding:120px 0 0}
+ .hero{padding:calc(120px + env(safe-area-inset-top,0px)) 0 0}
  .hero-foot{grid-template-columns:1fr 1fr}.hero-foot div:nth-child(2){border-right:none}.hero-foot div:nth-child(3){padding-left:0}
  .hero-foot div:nth-child(-n+2){border-bottom:1px solid var(--dline)}
  .pad{padding:80px 0}
@@ -400,9 +401,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .map{height:200px}
  .pad{padding:64px 0}
  /* day and discipline filters: one swipeable row each */
- #days,#disc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
- #days::-webkit-scrollbar,#disc::-webkit-scrollbar{display:none}
- #days .tab,#disc .tab{flex:none}
+ #days,#disc,#reelTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+ #days::-webkit-scrollbar,#disc::-webkit-scrollbar,#reelTabs::-webkit-scrollbar{display:none}
+ #days .tab,#disc .tab,#reelTabs .tab{flex:none}
  .sched>*{min-width:0}
  /* programs: swipe through instead of four tall cards */
  .progs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;border:none;scrollbar-width:none}

@@ -11,20 +11,20 @@ body{overflow-x:hidden}
  --display:'Big Shoulders Display',Impact,sans-serif;--stencil:'Big Shoulders Stencil Display','Big Shoulders Display',Impact,sans-serif;
  --mono:'JetBrains Mono',ui-monospace,monospace;}
 .fsg,.fsg *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-.fsg{background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-top,0px))}
+.fsg{position:relative;background:var(--paper);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 .fsg img,.fsg video{display:block;max-width:100%}
 .fsg a{color:inherit}
 .fsg button{font:inherit;color:inherit}
 .fsg .mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .fsg .wrap{max-width:1380px;margin:0 auto;padding:0 32px}
-.fsg-a::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:500;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
-.fsg .ribbon{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--red);color:#fff;height:34px;overflow:hidden;display:flex;align-items:center;text-decoration:none}
+.fsg-a::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.06;z-index:500;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.fsg .ribbon{position:fixed;top:0;left:0;right:0;z-index:120;background:var(--red);color:#fff;height:calc(34px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);box-shadow:0 -70px 0 40px var(--red);overflow:hidden;display:flex;align-items:center;text-decoration:none}
 .fsg .ribbon-t{display:flex;width:max-content;will-change:transform}
 .fsg .ribbon span{padding:0 22px;white-space:nowrap}
 .fsg .ribbon span::after{content:'\2726 ';margin-left:44px;opacity:.7}
 @keyframes slide{to{transform:translateX(-50%)}}
-.fsg header{position:fixed;top:34px;left:0;right:0;z-index:110;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.fsg header{position:fixed;top:calc(34px + env(safe-area-inset-top,0px));left:0;right:0;z-index:110;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .fsg header.solid{background:rgba(18,17,16,.92);backdrop-filter:blur(10px);border-color:var(--dline)}
 .fsg .hbar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
 .fsg .brand{display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;position:relative}
@@ -334,7 +334,7 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .hbar{height:62px}
 .fsg .brand-logo{height:46px}
 .fsg .gloves{left:3px;top:31px;width:36px;height:36px}
-.fsg .hero{padding:120px 0 0}
+.fsg .hero{padding:calc(120px + env(safe-area-inset-top,0px)) 0 0}
 .fsg .hero-foot{grid-template-columns:1fr 1fr}
 .fsg .hero-foot div:nth-child(2){border-right:none}
 .fsg .hero-foot div:nth-child(3){padding-left:0}
@@ -361,9 +361,9 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .fgrid>div:nth-child(2) h5{margin-top:0!important}
 .fsg .map{height:200px}
 .fsg .pad{padding:64px 0}
-.fsg #days,.fsg #disc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
-.fsg #days::-webkit-scrollbar,.fsg #disc::-webkit-scrollbar{display:none}
-.fsg #days .tab,.fsg #disc .tab{flex:none}
+.fsg #days,.fsg #disc,.fsg #reelTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+.fsg #days::-webkit-scrollbar,.fsg #disc::-webkit-scrollbar,.fsg #reelTabs::-webkit-scrollbar{display:none}
+.fsg #days .tab,.fsg #disc .tab,.fsg #reelTabs .tab{flex:none}
 .fsg .sched>*{min-width:0}
 .fsg .progs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 6px;border:none;scrollbar-width:none}
 .fsg .progs::-webkit-scrollbar{display:none}
