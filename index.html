@@ -317,6 +317,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
 .fb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:60px;padding-top:20px;border-top:1px solid var(--dline);font-size:13px;color:#8f887b}
 
+/* bigger tap area for small text links on touch screens */
+@media(pointer:coarse){footer a,a.mono,.when a,.fine a,.hphone{display:inline-block;padding:10px 0;margin:-10px 0}}
+
 /* ===== lightbox ===== */
 .lb{position:fixed;inset:0;background:rgba(10,10,10,.95);z-index:400;display:none;align-items:center;justify-content:center;padding:30px}
 .lb.on{display:flex}
@@ -408,7 +411,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       </svg>
     </a>
     <nav class="main mono" aria-label="Main">
-      <a href="#schedule">Schedule</a><a href="#film">Film Room</a><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#gallery">Gallery</a>
+      <a href="#schedule">Schedule</a><a href="#film">Film Room</a><a href="#programs">Programs</a><a href="#coaches">Coaches</a><a href="#members">Members</a><a href="#gallery">Gallery</a>
     </nav>
     <div class="hcta">
       <a class="hphone mono" data-phone-link><span data-phone-text></span></a>
@@ -557,7 +560,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </section>
 
 <!-- ===== MEMBER VOICES ===== -->
-<section class="pad light" style="padding-top:0">
+<section id="members" class="pad light" style="padding-top:0">
   <div class="wrap">
     <div class="head-row">
       <div>
@@ -646,7 +649,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     </div>
     <div class="map"><iframe title="Map to 5th Street Gym" loading="lazy" src="https://www.google.com/maps?q=615+5th+Street,+Miami+Beach,+FL+33139&output=embed"></iframe></div>
   </div>
-  <div class="wrap fb"><span>© 2026 5th Street Gym FSC</span><span><a href="https://5thstreetfightsports.com/privacy-policy-4378">Privacy</a> · <a href="https://5thstreetfightsports.com/terms-and-services-page">Terms</a></span></div>
+  <div class="wrap fb"><span>© <span data-year>2026</span> 5th Street Gym FSC</span><span><a href="https://5thstreetfightsports.com/privacy-policy-4378">Privacy</a> · <a href="https://5thstreetfightsports.com/terms-and-services-page">Terms</a></span></div>
 </footer>
 
 <div class="mbar"><a href="#join">Free month</a><a class="alt" data-phone-link>Call</a></div>
@@ -712,7 +715,6 @@ var COACHES = [
 var VOICES = [
   {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members'},
   {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members'},
-  {hide:true, src:'media/testimonial-03.mp4', quote:'', who:''}
 ];
 
 /* ---------- schedule (0=Sun). k = discipline for the filter ---------- */
@@ -873,6 +875,9 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
 (function(){var el=$('coachList');COACHES.forEach(function(c){var d=document.createElement('article');d.className='coach fade';
  var pic=document.createElement('div');pic.className='pic';pic.appendChild(mediaEl({type:'photo',src:c.img,alt:c.name},c.name+' photo'));d.appendChild(pic);
  d.insertAdjacentHTML('beforeend','<div class="role mono">'+esc(c.role)+'</div><h4>'+esc(c.name)+'</h4><p>'+esc(c.bio)+'</p>');el.appendChild(d)})})();
+
+/* footer year stays current */
+[].forEach.call(document.querySelectorAll('[data-year]'),function(e){e.textContent=new Date().getFullYear()});
 
 /* member video testimonials */
 (function(){var el=$('voices'),list=VOICES.filter(function(v){return !v.hide});

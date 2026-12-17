@@ -20,7 +20,7 @@
     </div>
     <div class="map"><iframe title="Map to 5th Street Gym" loading="lazy" src="https://www.google.com/maps?q=615+5th+Street,+Miami+Beach,+FL+33139&output=embed"></iframe></div>
   </div>
-  <div class="wrap fb"><span>&#xa9; 2026 5th Street Gym FSC</span><span><a href="https://5thstreetfightsports.com/privacy-policy-4378">Privacy</a> &#xb7; <a href="https://5thstreetfightsports.com/terms-and-services-page">Terms</a></span></div>
+  <div class="wrap fb"><span>&#xa9; <span data-year>2026</span> 5th Street Gym FSC</span><span><a href="https://5thstreetfightsports.com/privacy-policy-4378">Privacy</a> &#xb7; <a href="https://5thstreetfightsports.com/terms-and-services-page">Terms</a></span></div>
 </footer>
 
 <div class="mbar"><a href="#join">Free month</a><a class="alt" data-phone-link>Call</a></div>
@@ -86,7 +86,6 @@ var COACHES = [
 var VOICES = [
   {src:'media/testimonial-01.mp4', poster:'media/testimonial-01.jpg', title:'When and why did you join?', quote:'As soon as I came in the first day, felt like I was at home.', who:'5th Street members'},
   {src:'media/testimonial-02.mp4', poster:'media/testimonial-02.jpg', pos:'50% 25%', title:'Nervous to start?', quote:'Everybody started off as a beginner.', who:'5th Street members'},
-  {hide:true, src:'media/testimonial-03.mp4', quote:'', who:''}
 ];
 
 /* ---------- schedule (0=Sun). k = discipline for the filter ---------- */
@@ -247,6 +246,9 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
 (function(){var el=$('coachList');COACHES.forEach(function(c){var d=document.createElement('article');d.className='coach fade';
  var pic=document.createElement('div');pic.className='pic';pic.appendChild(mediaEl({type:'photo',src:c.img,alt:c.name},c.name+' photo'));d.appendChild(pic);
  d.insertAdjacentHTML('beforeend','<div class="role mono">'+esc(c.role)+'</div><h4>'+esc(c.name)+'</h4><p>'+esc(c.bio)+'</p>');el.appendChild(d)})})();
+
+/* footer year stays current */
+[].forEach.call(document.querySelectorAll('[data-year]'),function(e){e.textContent=new Date().getFullYear()});
 
 /* member video testimonials */
 (function(){var el=$('voices'),list=VOICES.filter(function(v){return !v.hide});
