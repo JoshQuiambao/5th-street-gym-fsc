@@ -93,6 +93,7 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .t-main .code{display:inline-block;margin-top:14px;border:2px solid var(--ink);padding:6px 12px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em}
 .fsg .t-stub{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-family:var(--stencil);font-weight:900;font-size:28px;letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;text-decoration:none;transition:background .2s}
 .fsg .t-stub:hover{background:var(--ink)}
+.fsg .t-long{display:none}
 .fsg .offer-left{margin-top:10px;font-size:12px;color:#4a453d}
 .fsg .round{background:rgba(18,17,16,.75);border:1px solid #3a3630;backdrop-filter:blur(6px);padding:18px 20px;display:flex;align-items:center;gap:18px;margin-top:22px}
 .fsg .round .led{font-family:var(--stencil);font-weight:900;font-size:48px;line-height:.9;color:var(--red);letter-spacing:.02em;text-shadow:0 0 18px rgba(215,38,30,.55);min-width:150px}
@@ -322,7 +323,14 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .masonry{columns:3}
 .fsg .fgrid{grid-template-columns:1fr 1fr}
 .fsg .fgrid .map{grid-column:1/-1}
-.fsg .ticket{max-width:520px;transform:rotate(1deg)}}
+.fsg .ticket{max-width:520px;transform:rotate(1deg)}
+.fsg .ticket{grid-template-columns:1fr}
+.fsg .t-main{border-right:none;border-bottom:2px dashed var(--ink)}
+.fsg .t-stub{writing-mode:horizontal-tb;transform:none;min-height:58px;padding:0 16px;font-size:22px}
+.fsg .t-long{display:inline}
+.fsg .ticket::before,.fsg .ticket::after{top:auto;bottom:47px}
+.fsg .ticket::before{left:-12px;right:auto}
+.fsg .ticket::after{right:-12px}}
 @media(max-width:700px){.fsg .wrap{padding:0 18px}
 .fsg .reels{padding:6px 18px 30px}
 .fsg .hphone,.fsg .hcta .btn{display:none}
@@ -335,7 +343,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .fsg .hero-foot div:nth-child(3){padding-left:0}
 .fsg .hero-foot div:nth-child(-n+2){border-bottom:1px solid var(--dline)}
 .fsg .pad{padding:80px 0}
-.fsg .t-main h3{font-size:46px}
+.fsg .t-main h3{font-size:40px;line-height:.9}
+.fsg .t-main{padding:22px 22px 20px}
 .fsg .round{flex-wrap:wrap}
 .fsg .round a{margin-left:0}
 .fsg .bout{grid-template-columns:86px 1fr;gap:6px 12px;padding:18px 4px}

@@ -106,6 +106,7 @@ nav.main a:hover{color:#fff}
 .t-main .code{display:inline-block;margin-top:14px;border:2px solid var(--ink);padding:6px 12px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em}
 .t-stub{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-family:var(--stencil);font-weight:900;font-size:28px;letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;text-decoration:none;transition:background .2s}
 .t-stub:hover{background:var(--ink)}
+.t-long{display:none}
 .offer-left{margin-top:10px;font-size:12px;color:#4a453d}
 /* round clock */
 .round{background:rgba(18,17,16,.75);border:1px solid #3a3630;backdrop-filter:blur(6px);padding:18px 20px;display:flex;align-items:center;gap:18px;margin-top:22px}
@@ -365,6 +366,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .masonry{columns:3}
  .fgrid{grid-template-columns:1fr 1fr}.fgrid .map{grid-column:1/-1}
  .ticket{max-width:520px;transform:rotate(1deg)}
+ /* stub becomes a tear-off strip along the bottom (iPhone Safari won't stretch sideways text to full height) */
+ .ticket{grid-template-columns:1fr}
+ .t-main{border-right:none;border-bottom:2px dashed var(--ink)}
+ .t-stub{writing-mode:horizontal-tb;transform:none;min-height:58px;padding:0 16px;font-size:22px}
+ .t-long{display:inline}
+ .ticket::before,.ticket::after{top:auto;bottom:47px}
+ .ticket::before{left:-12px;right:auto}.ticket::after{right:-12px}
 }
 @media(max-width:700px){
  .wrap{padding:0 18px}.reels{padding:6px 18px 30px}
@@ -375,7 +383,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .hero-foot{grid-template-columns:1fr 1fr}.hero-foot div:nth-child(2){border-right:none}.hero-foot div:nth-child(3){padding-left:0}
  .hero-foot div:nth-child(-n+2){border-bottom:1px solid var(--dline)}
  .pad{padding:80px 0}
- .t-main h3{font-size:46px}
+ .t-main h3{font-size:40px;line-height:.9}
+ .t-main{padding:22px 22px 20px}
  .round{flex-wrap:wrap}.round a{margin-left:0}
  .bout{grid-template-columns:86px 1fr;gap:6px 12px;padding:18px 4px}
  .bout .no{display:none}
@@ -492,7 +501,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
             <div class="code">CODE · ALI-NEWYEAR</div>
             <div class="offer-left mono" id="offerLeft" hidden></div>
           </div>
-          <a class="t-stub" href="#join">Claim →</a>
+          <a class="t-stub" href="#join">Claim<span class="t-long">&nbsp;your free month</span> →</a>
         </div>
         <div class="round" aria-live="polite">
           <div>
