@@ -397,7 +397,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
  .fgrid{grid-template-columns:1fr}
  .fstage{--u:.74px;--lh:64px;gap:6px}
  /* phones: shadowboxer, Muay Thai and BJJ beside the header logo */
- .hstage{--u:.44px;display:flex;align-items:flex-end;gap:8px;align-self:flex-end;margin-left:auto;padding-bottom:7px}
+ .hstage{--u:.52px;display:flex;align-items:flex-end;gap:8px;align-self:flex-end;margin-left:auto;padding-bottom:4px}
+ .hstage .fx-shadow{transform:scaleX(-1)} /* shadowboxer faces the logo */
  /* footer lists side by side, shorter map */
  .fgrid{gap:28px}
  .fgrid>div:nth-child(2){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;grid-auto-flow:column;column-gap:16px}
@@ -427,7 +428,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 }
 /* smallest phones (iPhone SE / mini): shrink the fighter stages so nothing spills sideways */
 @media(max-width:360px){
- .hstage{--u:.34px;gap:5px}
+ .hstage{--u:.41px;gap:5px}
  .fstage{--u:.6px;--lh:54px;gap:4px}
 }
 @media(prefers-reduced-motion:reduce){
