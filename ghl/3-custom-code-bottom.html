@@ -226,9 +226,9 @@ function nextClass(n){for(var o=0;o<8;o++){var day=(n.day+o)%7;
   for(var i=0;i<it.length;i++){var m=mins(it[i].t);if(o>0||m>n.m)return{c:it[i],day:day,o:o,secs:(o*1440+m-n.m)*60-n.s}}}return null}
 function tickClock(){var n=et();$('clock').textContent=DN[n.day]+' '+fmt(n.m);
  var x=nextClass(n);if(!x)return;var s=x.secs,h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
- $('led').textContent=h>=24?Math.floor(h/24)+'d '+pad(h%24)+'h':(h?h+':'+pad(m)+':'+pad(sec):pad(m)+':'+pad(sec));
- $('ledWhat').textContent=x.c.n;
- $('ledWhen').textContent=(x.o===0?'Today':x.o===1?'Tomorrow':DL[x.day])+' \u00b7 '+fmt(mins(x.c.t))}
+ var L=h>=24?Math.floor(h/24)+'d '+pad(h%24)+'h':(h?h+':'+pad(m)+':'+pad(sec):pad(m)+':'+pad(sec)),
+  W=(x.o===0?'Today':x.o===1?'Tomorrow':DL[x.day])+' \u00b7 '+fmt(mins(x.c.t));
+ ['','2'].forEach(function(k){if(!$('led'+k))return;$('led'+k).textContent=L;$('ledWhat'+k).textContent=x.c.n;$('ledWhen'+k).textContent=W})}
 render();tickClock();setInterval(tickClock,1000);setInterval(function(){var n=et();drawDays(n);drawList(n)},30000);
 
 /* ==========================================================
