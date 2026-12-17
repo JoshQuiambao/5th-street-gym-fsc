@@ -159,7 +159,7 @@ document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent
 
 /* ribbon: scrolling offer ticker. Only enough phrases to cover the screen exist at once;
    the first one moves to the end as it scrolls off, so the moving strip stays small. */
-(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),
+(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),
  el=$('ribbon'),n=0,x=0,last=0,speed=70;/* px per second */
  el.innerHTML='';
  function fill(){var guard=0;while(el.offsetWidth<innerWidth+700&&guard++<40){var s=document.createElement('span');s.textContent=t[n++%t.length];el.appendChild(s)}}
@@ -188,7 +188,6 @@ var hdr=$('hdr');function onScroll(){hdr.classList.toggle('solid',scrollY>40)}ad
  if(days<0)return;var el=$('offerLeft');el.hidden=false;el.textContent=days<=1?'Ends tonight':'Ends in '+days+' days'})();
 
 /* copy code */
-$('copyCode').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText('ALI-NEWYEAR'):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='ALI-NEWYEAR'});setTimeout(function(){b.textContent='Copy'},2000)};
 
 /* ==========================================================
    live schedule

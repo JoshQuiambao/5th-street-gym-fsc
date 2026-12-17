@@ -103,7 +103,6 @@ nav.main a:hover{color:#fff}
 .t-main .mono{color:var(--red)}
 .t-main h3{font-family:var(--display);font-weight:900;font-size:58px;line-height:.82;text-transform:uppercase;margin:10px 0 12px}
 .t-main p{font-size:14px;color:#4a453d}
-.t-main .code{display:inline-block;margin-top:14px;border:2px solid var(--ink);padding:6px 12px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.12em}
 .t-stub{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-family:var(--stencil);font-weight:900;font-size:28px;letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;text-decoration:none;transition:background .2s}
 .t-stub:hover{background:var(--ink)}
 .t-long{display:none}
@@ -298,10 +297,6 @@ h2 .o{-webkit-text-stroke:2px currentColor;color:transparent}
 .steps{list-style:none;margin:30px 0;counter-reset:s}
 .steps li{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:16px 0;border-top:1.5px solid rgba(255,255,255,.35);font-size:17px}
 .steps li::before{counter-increment:s;content:'0' counter(s);font-family:var(--stencil);font-weight:900;font-size:40px;line-height:.9;color:var(--ink)}
-.join .code{display:inline-flex;gap:12px;align-items:center;background:var(--ink);color:#fff;padding:12px 18px;margin-bottom:18px}
-.join .code b{font-family:var(--mono);letter-spacing:.14em;color:var(--aqua)}
-.join .code button{background:none;border:1.5px solid #5a554c;color:#fff;padding:5px 10px;cursor:pointer}
-.join .code button:hover{border-color:#fff}
 .fine{font-size:13px;color:rgba(255,255,255,.82);max-width:520px}
 .form-card{background:#fff;color:var(--ink);padding:10px;box-shadow:12px 12px 0 var(--ink);position:relative}
 .form-card .fc-h{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 14px;border-bottom:2px solid var(--ink);margin-bottom:6px}
@@ -500,7 +495,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
             <div class="mono">New Year's special · Admit one</div>
             <h3>First month<br>on the house</h3>
             <p>Sign up, train every class on the schedule for 30 days, and take home free gloves or a rashguard.</p>
-            <div class="code">CODE · ALI-NEWYEAR</div>
             <div class="offer-left mono" id="offerLeft" hidden></div>
           </div>
           <a class="t-stub" href="#join">Claim<span class="t-long">&nbsp;your free month</span> →</a>
@@ -643,7 +637,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div>
       <div class="eyebrow mono">New Year's special</div>
       <h2>Free month.<br><span class="k">No catch.</span></h2>
-      <div class="code"><span class="mono">Code</span><b>ALI-NEWYEAR</b><button class="mono" id="copyCode" type="button">Copy</button></div>
       <ol class="steps">
         <li>Fill out the form. Takes about a minute.</li>
         <li>We text you to set up your first class.</li>
@@ -838,7 +831,7 @@ document.querySelectorAll('[data-phone-text]').forEach(function(s){s.textContent
 
 /* ribbon: scrolling offer ticker. Only enough phrases to cover the screen exist at once;
    the first one moves to the end as it scrolls off, so the moving strip stays small. */
-(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Code ALI-NEWYEAR|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),
+(function(){var t='New Year\u2019s special: first month free|Free gloves or rashguard when you join|Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192'.split('|'),
  el=$('ribbon'),n=0,x=0,last=0,speed=70;/* px per second */
  el.innerHTML='';
  function fill(){var guard=0;while(el.offsetWidth<innerWidth+700&&guard++<40){var s=document.createElement('span');s.textContent=t[n++%t.length];el.appendChild(s)}}
@@ -867,7 +860,6 @@ var hdr=$('hdr');function onScroll(){hdr.classList.toggle('solid',scrollY>40)}ad
  if(days<0)return;var el=$('offerLeft');el.hidden=false;el.textContent=days<=1?'Ends tonight':'Ends in '+days+' days'})();
 
 /* copy code */
-$('copyCode').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText('ALI-NEWYEAR'):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='ALI-NEWYEAR'});setTimeout(function(){b.textContent='Copy'},2000)};
 
 /* ==========================================================
    live schedule
