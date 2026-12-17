@@ -288,6 +288,9 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(110px + env(safe-area-inset-
 .fsg .kidz{flex:none;width:calc(160*var(--u));height:calc(104*var(--u));pointer-events:none}
 .fsg .kidz svg{width:100%;height:100%;overflow:visible;display:block}
 .fsg .hstage{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fsg{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%22-31 -31 62 62%22%3E%3Cg transform=%22rotate(135) translate(0 -26)%22%3E%3Cg stroke=%22%23121110%22 stroke-width=%223.2%22 stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Crect x=%22-11%22 y=%220%22 width=%2222%22 height=%2211%22 rx=%222%22 fill=%22%23f4efe4%22/%3E%3Cpath d=%22M-13 11 H13 C16 14 19 20 19 31 C19 44 11 52 0 52 C-11 52 -19 44 -19 31 C-19 20 -16 14 -13 11 Z%22 fill=%22%23D7261E%22/%3E%3Cpath d=%22M-13 15 C-21 15 -24 23 -19 28 C-17 30 -14 30 -12 28%22 fill=%22%23B71C15%22/%3E%3C/g%3E%3Crect x=%22-11%22 y=%224%22 width=%2222%22 height=%222.4%22 fill=%22%23D7261E%22/%3E%3Cpath d=%22M5 16 C11 18 14 24 14 30%22 stroke=%22%23ff6a5f%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.75%22/%3E%3C/g%3E%3C/svg%3E") 7 7,auto}
+.fsg a,.fsg button,.fsg select,.fsg summary,.fsg label,.fsg [role=button],.fsg .btn,.fsg .tab,.fsg .reel,.fsg .vm,.fsg .flogo,.fsg .hstage{cursor:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%22-31 -31 62 62%22%3E%3Cpath d=%22M6 22L13 29M14 17L23 26M20 9L27 16%22 stroke=%22%23121110%22 stroke-width=%222.6%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22rotate(135) translate(0 -26)%22%3E%3Cg stroke=%22%23121110%22 stroke-width=%223.2%22 stroke-linejoin=%22round%22 paint-order=%22stroke%22%3E%3Crect x=%22-11%22 y=%220%22 width=%2222%22 height=%2211%22 rx=%222%22 fill=%22%23f4efe4%22/%3E%3Cpath d=%22M-13 11 H13 C16 14 19 20 19 31 C19 44 11 52 0 52 C-11 52 -19 44 -19 31 C-19 20 -16 14 -13 11 Z%22 fill=%22%23D7261E%22/%3E%3Cpath d=%22M-13 15 C-21 15 -24 23 -19 28 C-17 30 -14 30 -12 28%22 fill=%22%23B71C15%22/%3E%3C/g%3E%3Crect x=%22-11%22 y=%224%22 width=%2222%22 height=%222.4%22 fill=%22%23D7261E%22/%3E%3Cpath d=%22M5 16 C11 18 14 24 14 30%22 stroke=%22%23ff6a5f%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22 opacity=%22.75%22/%3E%3C/g%3E%3C/svg%3E") 7 7,pointer!important}
+.fsg input,.fsg textarea{cursor:text}
 .fsg .hstage:focus-visible{outline:2px solid var(--aqua);outline-offset:4px}
 .fsg .fstage .fx-shadow{transform:scaleX(-1)}
 .fsg .flogo{position:relative;display:block;flex:none;background:none;border:0;margin:0;padding:0 0 8px;cursor:pointer;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -990,6 +993,34 @@ document.querySelectorAll('.reel-nav button').forEach(function(b){b.onclick=func
   g.KO=performance.now();bell();if(navigator.vibrate)navigator.vibrate([30,240,30]);if(!on){on=true;last=0;requestAnimationFrame(tick)}}
  $('flogo').addEventListener('click',function(){start(SG[0])});
  if(hs&&SG[1]){hs.addEventListener('click',function(){start(SG[1])});hs.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();start(SG[1])}})}
+})();
+
+/* every press throws a glove: it lands where you tap or click; buttons and links get a bigger hit */
+(function(){if(!window.PointerEvent)return;var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still)return;
+ var host=document.querySelector('.fsg')||document.body,css=document.createElement('style');
+ css.textContent='.pz-p{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2147483000}'
+ +'.pz-g{position:absolute;left:-7px;top:-7px;width:44px;height:44px;transform-origin:7px 7px;animation:pz-g .55s cubic-bezier(.2,.9,.3,1) forwards}'
+ +'.pz-r{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2.5px solid #D7261E;animation:pz-r .45s ease-out forwards}'
+ +'.pz-b{position:absolute;left:-34px;top:-34px;width:68px;height:68px;animation:pz-b .5s cubic-bezier(.2,1.4,.4,1) forwards}'
+ +'.pz-t{position:absolute;left:0;top:-30px;transform:translate(-50%,0);font:900 italic 15px/1 \'Big Shoulders Display\',Impact,sans-serif;letter-spacing:.04em;color:#fff;-webkit-text-stroke:3px #121110;paint-order:stroke;animation:pz-t .6s ease-out forwards;white-space:nowrap}'
+ +'@keyframes pz-g{0%{transform:translate(26px,26px) scale(1.5) rotate(10deg);opacity:0}28%{transform:translate(-2px,-2px) scale(.92);opacity:1}45%{transform:none}75%{transform:none;opacity:1}100%{transform:translate(10px,10px) scale(.9);opacity:0}}'
+ +'@keyframes pz-r{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.8);opacity:0}}'
+ +'@keyframes pz-b{0%{transform:scale(.2) rotate(-20deg);opacity:1}60%{opacity:1}100%{transform:scale(1.15) rotate(8deg);opacity:0}}'
+ +'@keyframes pz-t{0%{transform:translate(-50%,6px) scale(.4) rotate(-8deg);opacity:0}25%{transform:translate(-50%,0) scale(1.15) rotate(-8deg);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-12px) scale(1) rotate(-8deg);opacity:0}}'
+ +'.pz-hit{animation:pz-hit .28s ease-out}@keyframes pz-hit{30%{transform:scale(.95) rotate(-1deg)}65%{transform:scale(1.02)}}'
+ +'.pz-nocur,.pz-nocur *{cursor:none!important}';
+ document.head.appendChild(css);
+ var G='<svg viewBox="-31 -31 62 62" width="44" height="44" style="overflow:visible;transform:translate(-2px,-2px)"><g transform="rotate(135) translate(0 -26)"><g stroke="#121110" stroke-width="3.2" stroke-linejoin="round" paint-order="stroke"><rect x="-11" y="0" width="22" height="11" rx="2" fill="#f4efe4"/><path d="M-13 11 H13 C16 14 19 20 19 31 C19 44 11 52 0 52 C-11 52 -19 44 -19 31 C-19 20 -16 14 -13 11 Z" fill="#D7261E"/><path d="M-13 15 C-21 15 -24 23 -19 28 C-17 30 -14 30 -12 28" fill="#B71C15"/></g><rect x="-11" y="4" width="22" height="2.4" fill="#D7261E"/></g></svg>';
+ var B='<svg viewBox="-34 -34 68 68" width="68" height="68"><path d="M0-30L6-12 22-22 13-6 31 0 13 6 22 22 6 12 0 30-6 12-22 22-13 6-31 0-13-6-22-22-6-12Z" fill="#D7261E" stroke="#121110" stroke-width="2.5" stroke-linejoin="round"/><path d="M0-17L3.5-6 12-12 7-3 17 0 7 3 12 12 3.5 6 0 17-3.5 6-12 12-7 3-17 0-7-3-12-12-3.5-6Z" fill="#F2C230"/></svg>';
+ var WORDS=['POW!','BAM!','WHAP!','BOOM!','JAB!'],wi=0,live=0,ACT='a,button,select,summary,label,[role=button],.btn,.tab,.reel,.vm,.flogo,.hstage';
+ document.addEventListener('pointerdown',function(e){if(e.button>0||live>6)return;var t=e.target,act=t&&t.closest&&t.closest(ACT);
+  if(t&&t.closest&&t.closest('input,textarea,iframe'))return;
+  var p=document.createElement('div');p.className='pz-p';p.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+  p.innerHTML=(act?'<div class="pz-b">'+B+'</div><div class="pz-t">'+WORDS[wi++%WORDS.length]+'</div>':'<div class="pz-r"></div>')+'<div class="pz-g">'+G+'</div>';
+  host.appendChild(p);live++;
+  if(e.pointerType==='mouse'){document.documentElement.classList.add('pz-nocur');setTimeout(function(){document.documentElement.classList.remove('pz-nocur')},330)}
+  if(act&&act.classList){act.classList.remove('pz-hit');void act.offsetWidth;act.classList.add('pz-hit');setTimeout(function(){act.classList.remove('pz-hit')},320)}
+  setTimeout(function(){p.remove();live--},650)},{passive:true});
 })();
 
 /* mobile bar hides while the hero buttons or the sign-up section are on screen */
