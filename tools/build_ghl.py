@@ -250,6 +250,7 @@ def build(html, label):
         '/* full-width inside HighLevel containers */\n'
         '.fsg{width:100vw;position:relative;left:calc(50% - 50vw);text-align:left}\n'
         'body{overflow-x:hidden}\n'
+        'html,body{background:#121110}\n'
     )
     head = (
         '<!-- 5th Street Gym redesign: paste into the page Settings > Tracking Code > Header. '
@@ -267,6 +268,15 @@ def build(html, label):
         '<!-- 5th Street Gym redesign, BOTTOM block: Custom JS/HTML element in the section after the Form. -->\n'
         '<div class="fsg">' + bottom + '</div>\n'
     )
+
+    # HighLevel wraps the block in a section, row, column and element, each with
+    # top/bottom padding: a white strip above the page shows behind the see-through
+    # header. Remove only the vertical spacing so the horizontal centring still holds.
+    unpad = ('<script>(function(){var f=document.querySelector(".fsg");if(!f)return;'
+             'for(var p=f.parentElement;p&&p!==document.body;p=p.parentElement){var s=p.style;'
+             's.paddingTop=s.paddingBottom=s.marginTop=s.marginBottom="0";s.background="transparent";'
+             's.minHeight="0"}})()</script>\n')
+    whole = whole + unpad
 
     if label:
         return ('<!-- 5th Street Gym redesign, ' + label + ': paste this whole file into ONE Custom JS/HTML element. '

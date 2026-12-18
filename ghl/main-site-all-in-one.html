@@ -6,6 +6,7 @@
 /* full-width inside HighLevel containers */
 .fsg{width:100vw;position:relative;left:calc(50% - 50vw);text-align:left}
 body{overflow-x:hidden}
+html,body{background:#121110}
 :root{--paper:#F1EBDD;--paper2:#E8E0CE;--ink:#121110;--ink2:#1d1b19;--red:#D7261E;--red2:#B71C15;
  --aqua:#7CCFC4;--mute:#6d665a;--line:#d6ccb8;--dline:#34302b;
  --display:'Big Shoulders Display',Impact,sans-serif;--stencil:'Big Shoulders Stencil Display','Big Shoulders Display',Impact,sans-serif;
@@ -1110,4 +1111,5 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
  document.querySelectorAll('.fade').forEach(function(e){io.observe(e)})}
 else document.querySelectorAll('.fade').forEach(function(e){e.classList.add('in')});
 </script>
+<script>(function(){var f=document.querySelector(".fsg");if(!f)return;for(var p=f.parentElement;p&&p!==document.body;p=p.parentElement){var s=p.style;s.paddingTop=s.paddingBottom=s.marginTop=s.marginBottom="0";s.background="transparent";s.minHeight="0"}})()</script>
 </div>
