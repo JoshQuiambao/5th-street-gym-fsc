@@ -1111,5 +1111,5 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
  document.querySelectorAll('.fade').forEach(function(e){io.observe(e)})}
 else document.querySelectorAll('.fade').forEach(function(e){e.classList.add('in')});
 </script>
-<script>(function(){var f=document.querySelector(".fsg");if(!f)return;for(var p=f.parentElement;p&&p!==document.body;p=p.parentElement){var s=p.style;s.paddingTop=s.paddingBottom=s.marginTop=s.marginBottom="0";s.background="transparent";s.minHeight="0"}})()</script>
+<script>(function(){var f=document.querySelector(".fsg");if(!f)return;function fix(){for(var p=f.parentElement;p&&p!==document.body;p=p.parentElement){var s=p.style;s.paddingTop=s.paddingBottom=s.marginTop=s.marginBottom="0";s.background="transparent";s.minHeight="0"}f.style.marginTop="0";var y=f.getBoundingClientRect().top+scrollY;if(y>1)f.style.marginTop=(-y)+"px"}fix();addEventListener("load",fix);addEventListener("resize",fix);setTimeout(fix,400);setTimeout(fix,1500)})()</script>
 </div>

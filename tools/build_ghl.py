@@ -273,9 +273,12 @@ def build(html, label):
     # top/bottom padding: a white strip above the page shows behind the see-through
     # header. Remove only the vertical spacing so the horizontal centring still holds.
     unpad = ('<script>(function(){var f=document.querySelector(".fsg");if(!f)return;'
-             'for(var p=f.parentElement;p&&p!==document.body;p=p.parentElement){var s=p.style;'
-             's.paddingTop=s.paddingBottom=s.marginTop=s.marginBottom="0";s.background="transparent";'
-             's.minHeight="0"}})()</script>\n')
+             'function fix(){for(var p=f.parentElement;p&&p!==document.body;p=p.parentElement){var s=p.style;'
+             's.paddingTop=s.paddingBottom=s.marginTop=s.marginBottom="0";s.background="transparent";s.minHeight="0"}'
+             # anything HighLevel still puts above the block (spacers, empty sections): pull the page up over it
+             'f.style.marginTop="0";var y=f.getBoundingClientRect().top+scrollY;if(y>1)f.style.marginTop=(-y)+"px"}'
+             'fix();addEventListener("load",fix);addEventListener("resize",fix);setTimeout(fix,400);setTimeout(fix,1500)'
+             '})()</script>\n')
     whole = whole + unpad
 
     if label:
