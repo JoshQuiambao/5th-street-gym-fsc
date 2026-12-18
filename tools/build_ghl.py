@@ -152,8 +152,81 @@ def check_balance(name, html):
         raise SystemExit('Unbalanced HTML, fix index.html:\n  ' + '\n  '.join(problems))
 
 
+# Main-site version (5thstreetfightsports.com home page): same page without the
+# New Year's offer, with the regular MMA form. Each pair must match index.html exactly
+# once, so a wording change in index.html fails the build instead of leaving the offer in.
+MAIN_FORM = 'FlB6edpBMUdfImh0h73k'
+MAIN_FORM_NAME = 'mma Marketing Form - Claim Offer'
+MAIN_SITE = [
+    ('<title>5th Street Fightsports | Miami Beach Boxing, Muay Thai & BJJ | First Month Free</title>',
+     '<title>5th Street Fightsports | Miami Beach Boxing, Muay Thai & BJJ</title>'),
+    (" New Year's special: your first month free.\">", '">'),
+    ('<a class="ribbon mono" href="#join" aria-label="New Year\'s special: first month free. Claim it.">',
+     '<a class="ribbon mono" href="#join" aria-label="Boxing, Muay Thai, BJJ and kids. Start training.">'),
+    ('<span>New Year&rsquo;s special: first month free</span>',
+     '<span>Boxing &middot; Muay Thai &middot; BJJ &middot; Kids</span>'),
+    (r"""t=('New Year\u2019s special: first month free|'+(CONFIG.freeGear?'Free gloves or rashguard when you join|':'')+'Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|Tap to claim your spot \u2192')""",
+     r"""t=('Boxing \u00b7 Muay Thai \u00b7 BJJ \u00b7 Kids|615 5th Street, Miami Beach|Free parking|Tap to start training \u2192')"""),
+    ('<b>Your first month is free</b> when you sign up<span class="gear">, plus gloves or a rashguard</span>.',
+     '<b>Come train with us.</b>'),
+    ('<a class="btn red" href="#join">Book your free month →</a>',
+     '<a class="btn red" href="#join">Start training →</a>'),
+    ('<div class="mono">New Year\'s special · Admit one</div>',
+     '<div class="mono">5th Street Fightsports · Admit one</div>'),
+    ('<h3>First month<br>on the house</h3>', '<h3>Every class<br>on the schedule</h3>'),
+    ('<p>Sign up and train every class on the schedule for 30 days<span class="gear">, then take home free gloves or a rashguard</span>.</p>',
+     "<p>Boxing, Muay Thai and BJJ under one roof. Fill out the form and we'll set up your first class.</p>"),
+    ('<a class="t-stub" href="#join">Claim<span class="t-long">&nbsp;your free month</span> →</a>',
+     '<a class="t-stub" href="#join">Join<span class="t-long">&nbsp;the team</span> →</a>'),
+    ('<h3>Ring in the new year.<br><span>First month free.</span></h3>',
+     '<h3>Your corner<br><span>is waiting.</span></h3>'),
+    ('<a class="btn" href="#join">Claim your spot →</a>', '<a class="btn" href="#join">Start training →</a>'),
+    ("<h3>Don't take their word for it.<br><span>Take a month.</span></h3>",
+     "<h3>Don't take their word for it.<br><span>Come train.</span></h3>"),
+    ('<li>Your first month is free</li>', '<li>Every class starts with technique, at your level</li>'),
+    ('<li class="gear">Free gloves or a rashguard</li>', '<li>Free parking at 615 5th Street</li>'),
+    ('<a class="btn red" href="#join">Claim your free month →</a>',
+     '<a class="btn red" href="#join">Start training →</a>'),
+    ('<div class="eyebrow mono">New Year\'s special</div>', '<div class="eyebrow mono">Join the team</div>'),
+    ('<p class="fine">Boxing, Muay Thai, BJJ or all of it. Card required to hold your spot. Charged on day 31 at <span data-price>the normal monthly rate</span>. Two-month minimum, then cancel with 7 days\' notice, no fee.</p>',
+     '<p class="fine">Boxing, Muay Thai, BJJ or all of it.</p>'),
+    ('<li><span>Show up and train all month<span class="gear">, then pick up your free gloves or rashguard</span>.</span></li>',
+     '<li><span>Show up and train.</span></li>'),
+    ('<li><a href="#join">Claim your free month</a></li>', '<li><a href="#join">Join the team</a></li>'),
+    ('freeGear: true,', 'freeGear: false,'),
+    (".join::before{content:'FREE';", ".join::before{content:'TRAIN';"),
+    ("<!-- ===== New Year's offer ribbon ===== -->", '<!-- ===== ribbon ===== -->'),
+]
+
+
+def main_site(html):
+    for old, new in MAIN_SITE:
+        n = html.count(old)
+        assert n == 1, f'main site: expected 1 match, found {n}: {old[:70]}'
+        html = html.replace(old, new)
+    html = html.replace('8NPgfNcaTdnDwSi3QoH7', MAIN_FORM).replace('New Years Special', MAIN_FORM_NAME)
+    for word in ('New Year', 'first month', 'free month', 'Month Free'):
+        assert word.lower() not in html.lower(), f'main site still mentions: {word}'
+    return html
+
+
 def main():
     html = open(SRC, encoding='utf-8').read()
+    main_html = main_site(html)
+    # preview copy for GitHub Pages: /main.html
+    with open(os.path.join(ROOT, 'main.html'), 'w', encoding='utf-8') as f:
+        f.write(main_html)
+    main_block = build(main_html, 'MAIN SITE (5thstreetfightsports.com home page, MMA form)')
+    check_balance('main site', main_block)
+    os.makedirs(OUT, exist_ok=True)
+    with open(os.path.join(OUT, 'main-site-all-in-one.html'), 'w', encoding='utf-8') as f:
+        f.write(ascii_only(main_block))
+    print(f'main-site-all-in-one.html: {len(main_block.encode()) // 1024} KB')
+    build(html, None)
+
+
+def build(html, label):
+
     css = between(html, '<style>', '</style>')
     fonts = re.search(r'<link href="https://fonts\.googleapis\.com/css2[^>]+>', html).group(0)
     body = between(html, '<body>', '</body>')
@@ -194,6 +267,12 @@ def main():
         '<!-- 5th Street Gym redesign, BOTTOM block: Custom JS/HTML element in the section after the Form. -->\n'
         '<div class="fsg">' + bottom + '</div>\n'
     )
+
+    if label:
+        return ('<!-- 5th Street Gym redesign, ' + label + ': paste this whole file into ONE Custom JS/HTML element. '
+                'Generated from index.html by tools/build_ghl.py. -->\n'
+                + head.split('-->', 1)[1].lstrip()
+                + '<div class="fsg fsg-a">' + whole + '</div>\n')
 
     block_all = (
         '<!-- 5th Street Gym redesign, ALL-IN-ONE: paste this whole file into ONE Custom JS/HTML element. '
